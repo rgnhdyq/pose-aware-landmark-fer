@@ -1,0 +1,2 @@
+# The main dependency list now includes the five-class model.
+-r ../requirements.txt

@@ -1,0 +1,1651 @@
+{
+  "ck_plus": [
+    {
+      "backend": "hrffa",
+      "model_type": "svm",
+      "feature_set": "landmarks",
+      "metrics": {
+        "samples": 717,
+        "labels": [
+          "smile",
+          "surprise",
+          "sad",
+          "disgust"
+        ],
+        "accuracy": 0.9470013947001394,
+        "macro_f1": 0.9270279181999603,
+        "weighted_f1": 0.9463132687817513,
+        "per_class_recall": {
+          "smile": 0.9516908212560387,
+          "surprise": 0.9799196787148594,
+          "sad": 0.7738095238095238,
+          "disgust": 0.9774011299435028
+        },
+        "per_class_f1": {
+          "smile": 0.9728395061728395,
+          "surprise": 0.9721115537848606,
+          "sad": 0.8280254777070064,
+          "disgust": 0.9351351351351351
+        },
+        "confusion_matrix": [
+          [
+            197,
+            0,
+            0,
+            10
+          ],
+          [
+            0,
+            244,
+            5,
+            0
+          ],
+          [
+            0,
+            9,
+            65,
+            10
+          ],
+          [
+            1,
+            0,
+            3,
+            173
+          ]
+        ]
+      }
+    },
+    {
+      "backend": "hrffa",
+      "model_type": "svm",
+      "feature_set": "landmarks_geo",
+      "metrics": {
+        "samples": 717,
+        "labels": [
+          "smile",
+          "surprise",
+          "sad",
+          "disgust"
+        ],
+        "accuracy": 0.9735006973500697,
+        "macro_f1": 0.9685496222268686,
+        "weighted_f1": 0.9736117071329397,
+        "per_class_recall": {
+          "smile": 0.966183574879227,
+          "surprise": 0.9799196787148594,
+          "sad": 0.9523809523809523,
+          "disgust": 0.9830508474576272
+        },
+        "per_class_f1": {
+          "smile": 0.975609756097561,
+          "surprise": 0.9878542510121457,
+          "sad": 0.9467455621301775,
+          "disgust": 0.96398891966759
+        },
+        "confusion_matrix": [
+          [
+            200,
+            0,
+            0,
+            7
+          ],
+          [
+            0,
+            244,
+            5,
+            0
+          ],
+          [
+            0,
+            1,
+            80,
+            3
+          ],
+          [
+            3,
+            0,
+            0,
+            174
+          ]
+        ]
+      }
+    },
+    {
+      "backend": "hrffa",
+      "model_type": "mlp",
+      "feature_set": "landmarks_geo",
+      "metrics": {
+        "samples": 717,
+        "labels": [
+          "smile",
+          "surprise",
+          "sad",
+          "disgust"
+        ],
+        "accuracy": 0.9623430962343096,
+        "macro_f1": 0.9571740524798995,
+        "weighted_f1": 0.9625838919135977,
+        "per_class_recall": {
+          "smile": 0.9468599033816425,
+          "surprise": 0.9799196787148594,
+          "sad": 0.9523809523809523,
+          "disgust": 0.96045197740113
+        },
+        "per_class_f1": {
+          "smile": 0.9584352078239609,
+          "surprise": 0.9898580121703854,
+          "sad": 0.9411764705882353,
+          "disgust": 0.9392265193370166
+        },
+        "confusion_matrix": [
+          [
+            196,
+            0,
+            0,
+            11
+          ],
+          [
+            0,
+            244,
+            5,
+            0
+          ],
+          [
+            0,
+            0,
+            80,
+            4
+          ],
+          [
+            6,
+            0,
+            1,
+            170
+          ]
+        ]
+      }
+    },
+    {
+      "backend": "hrffa",
+      "model_type": "rf",
+      "feature_set": "landmarks_geo",
+      "metrics": {
+        "samples": 717,
+        "labels": [
+          "smile",
+          "surprise",
+          "sad",
+          "disgust"
+        ],
+        "accuracy": 0.9553695955369595,
+        "macro_f1": 0.9356398276744033,
+        "weighted_f1": 0.9550158479317857,
+        "per_class_recall": {
+          "smile": 0.9855072463768116,
+          "surprise": 0.9799196787148594,
+          "sad": 0.7976190476190477,
+          "disgust": 0.96045197740113
+        },
+        "per_class_f1": {
+          "smile": 0.9855072463768116,
+          "surprise": 0.9878542510121457,
+          "sad": 0.8427672955974843,
+          "disgust": 0.9264305177111717
+        },
+        "confusion_matrix": [
+          [
+            204,
+            0,
+            0,
+            3
+          ],
+          [
+            0,
+            244,
+            4,
+            1
+          ],
+          [
+            0,
+            1,
+            67,
+            16
+          ],
+          [
+            3,
+            0,
+            4,
+            170
+          ]
+        ]
+      }
+    },
+    {
+      "backend": "mediapipe",
+      "model_type": "svm",
+      "feature_set": "landmarks_geo",
+      "metrics": {
+        "samples": 717,
+        "labels": [
+          "smile",
+          "surprise",
+          "sad",
+          "disgust"
+        ],
+        "accuracy": 0.9776847977684798,
+        "macro_f1": 0.9662306082930846,
+        "weighted_f1": 0.9772247630873853,
+        "per_class_recall": {
+          "smile": 1.0,
+          "surprise": 0.9839357429718876,
+          "sad": 0.8571428571428571,
+          "disgust": 1.0
+        },
+        "per_class_f1": {
+          "smile": 1.0,
+          "surprise": 0.9760956175298805,
+          "sad": 0.9,
+          "disgust": 0.9888268156424581
+        },
+        "confusion_matrix": [
+          [
+            207,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            245,
+            4,
+            0
+          ],
+          [
+            0,
+            8,
+            72,
+            4
+          ],
+          [
+            0,
+            0,
+            0,
+            177
+          ]
+        ]
+      }
+    },
+    {
+      "backend": "mediapipe",
+      "model_type": "mlp",
+      "feature_set": "landmarks_geo",
+      "metrics": {
+        "samples": 717,
+        "labels": [
+          "smile",
+          "surprise",
+          "sad",
+          "disgust"
+        ],
+        "accuracy": 0.9846582984658299,
+        "macro_f1": 0.9771971360126648,
+        "weighted_f1": 0.9847012244830529,
+        "per_class_recall": {
+          "smile": 1.0,
+          "surprise": 0.9759036144578314,
+          "sad": 0.9404761904761905,
+          "disgust": 1.0
+        },
+        "per_class_f1": {
+          "smile": 1.0,
+          "surprise": 0.9878048780487805,
+          "sad": 0.9349112426035503,
+          "disgust": 0.9860724233983287
+        },
+        "confusion_matrix": [
+          [
+            207,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            243,
+            6,
+            0
+          ],
+          [
+            0,
+            0,
+            79,
+            5
+          ],
+          [
+            0,
+            0,
+            0,
+            177
+          ]
+        ]
+      }
+    },
+    {
+      "backend": "mediapipe",
+      "model_type": "mlp",
+      "feature_set": "fused_blendshapes",
+      "metrics": {
+        "samples": 717,
+        "labels": [
+          "smile",
+          "surprise",
+          "sad",
+          "disgust"
+        ],
+        "accuracy": 0.9832635983263598,
+        "macro_f1": 0.974905183522586,
+        "weighted_f1": 0.9831822552206605,
+        "per_class_recall": {
+          "smile": 1.0,
+          "surprise": 0.9839357429718876,
+          "sad": 0.9166666666666666,
+          "disgust": 0.9943502824858758
+        },
+        "per_class_f1": {
+          "smile": 1.0,
+          "surprise": 0.9859154929577465,
+          "sad": 0.927710843373494,
+          "disgust": 0.9859943977591037
+        },
+        "confusion_matrix": [
+          [
+            207,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            245,
+            4,
+            0
+          ],
+          [
+            0,
+            3,
+            77,
+            4
+          ],
+          [
+            0,
+            0,
+            1,
+            176
+          ]
+        ]
+      }
+    }
+  ],
+  "raf_db": [
+    {
+      "backend": "hrffa",
+      "model_type": "svm",
+      "feature_set": "landmarks",
+      "feature_dim": 136,
+      "train_samples": 10562,
+      "val_samples": 1585,
+      "test_samples": 2667,
+      "val_metrics": {
+        "samples": 1585,
+        "labels": [
+          "neutral",
+          "smile",
+          "surprise",
+          "sad"
+        ],
+        "accuracy": 0.7659305993690851,
+        "macro_f1": 0.7270499002857371,
+        "weighted_f1": 0.7655884977895692,
+        "per_class_recall": {
+          "neutral": 0.7757255936675461,
+          "smile": 0.8659217877094972,
+          "surprise": 0.7202072538860104,
+          "sad": 0.5420875420875421
+        },
+        "per_class_f1": {
+          "neutral": 0.6983372921615202,
+          "smile": 0.8800567778566359,
+          "surprise": 0.7335092348284961,
+          "sad": 0.5962962962962963
+        },
+        "confusion_matrix": [
+          [
+            294,
+            28,
+            18,
+            39
+          ],
+          [
+            46,
+            620,
+            14,
+            36
+          ],
+          [
+            36,
+            11,
+            139,
+            7
+          ],
+          [
+            87,
+            34,
+            15,
+            161
+          ]
+        ]
+      },
+      "test_metrics": {
+        "samples": 2667,
+        "labels": [
+          "neutral",
+          "smile",
+          "surprise",
+          "sad"
+        ],
+        "accuracy": 0.7652793400824897,
+        "macro_f1": 0.7267215102681639,
+        "weighted_f1": 0.7651264644952155,
+        "per_class_recall": {
+          "neutral": 0.7751479289940828,
+          "smile": 0.8590717299578059,
+          "surprise": 0.7082066869300911,
+          "sad": 0.5576519916142557
+        },
+        "per_class_f1": {
+          "neutral": 0.7262647262647263,
+          "smile": 0.8715753424657534,
+          "surprise": 0.7269890795631825,
+          "sad": 0.5820568927789934
+        },
+        "confusion_matrix": [
+          [
+            524,
+            27,
+            34,
+            91
+          ],
+          [
+            86,
+            1018,
+            23,
+            58
+          ],
+          [
+            46,
+            28,
+            233,
+            22
+          ],
+          [
+            111,
+            78,
+            22,
+            266
+          ]
+        ]
+      },
+      "pose_breakdown": {
+        "frontal_0_15": {
+          "samples": 2330,
+          "accuracy": 0.776,
+          "macro_f1": 0.7357
+        },
+        "moderate_15_30": {
+          "samples": 319,
+          "accuracy": 0.7022,
+          "macro_f1": 0.6687
+        },
+        "large_30_plus": {
+          "samples": 18,
+          "accuracy": 0.5,
+          "macro_f1": 0.3681
+        }
+      }
+    },
+    {
+      "backend": "hrffa",
+      "model_type": "mlp",
+      "feature_set": "landmarks",
+      "feature_dim": 136,
+      "train_samples": 10562,
+      "val_samples": 1585,
+      "test_samples": 2667,
+      "val_metrics": {
+        "samples": 1585,
+        "labels": [
+          "neutral",
+          "smile",
+          "surprise",
+          "sad"
+        ],
+        "accuracy": 0.7425867507886436,
+        "macro_f1": 0.7037519244810393,
+        "weighted_f1": 0.744721871903878,
+        "per_class_recall": {
+          "neutral": 0.6226912928759895,
+          "smile": 0.8687150837988827,
+          "surprise": 0.6839378238341969,
+          "sad": 0.6296296296296297
+        },
+        "per_class_f1": {
+          "neutral": 0.6318607764390897,
+          "smile": 0.8766737138830162,
+          "surprise": 0.7193460490463215,
+          "sad": 0.5871271585557299
+        },
+        "confusion_matrix": [
+          [
+            236,
+            36,
+            23,
+            84
+          ],
+          [
+            33,
+            622,
+            10,
+            51
+          ],
+          [
+            33,
+            10,
+            132,
+            18
+          ],
+          [
+            66,
+            35,
+            9,
+            187
+          ]
+        ]
+      },
+      "test_metrics": {
+        "samples": 2667,
+        "labels": [
+          "neutral",
+          "smile",
+          "surprise",
+          "sad"
+        ],
+        "accuracy": 0.7611548556430446,
+        "macro_f1": 0.7217508610568628,
+        "weighted_f1": 0.7589725989510384,
+        "per_class_recall": {
+          "neutral": 0.6760355029585798,
+          "smile": 0.8970464135021097,
+          "surprise": 0.6990881458966566,
+          "sad": 0.5870020964360587
+        },
+        "per_class_f1": {
+          "neutral": 0.6841317365269461,
+          "smile": 0.8745372274784039,
+          "surprise": 0.7313195548489666,
+          "sad": 0.5970149253731343
+        },
+        "confusion_matrix": [
+          [
+            457,
+            66,
+            38,
+            115
+          ],
+          [
+            59,
+            1063,
+            22,
+            41
+          ],
+          [
+            41,
+            33,
+            230,
+            25
+          ],
+          [
+            103,
+            84,
+            10,
+            280
+          ]
+        ]
+      },
+      "pose_breakdown": {
+        "frontal_0_15": {
+          "samples": 2330,
+          "accuracy": 0.7708,
+          "macro_f1": 0.7266
+        },
+        "moderate_15_30": {
+          "samples": 319,
+          "accuracy": 0.6959,
+          "macro_f1": 0.6794
+        },
+        "large_30_plus": {
+          "samples": 18,
+          "accuracy": 0.6667,
+          "macro_f1": 0.5015
+        }
+      }
+    },
+    {
+      "backend": "hrffa",
+      "model_type": "svm",
+      "feature_set": "landmarks_geo",
+      "feature_dim": 173,
+      "train_samples": 10562,
+      "val_samples": 1585,
+      "test_samples": 2667,
+      "val_metrics": {
+        "samples": 1585,
+        "labels": [
+          "neutral",
+          "smile",
+          "surprise",
+          "sad"
+        ],
+        "accuracy": 0.7684542586750789,
+        "macro_f1": 0.730702221093843,
+        "weighted_f1": 0.767586943313063,
+        "per_class_recall": {
+          "neutral": 0.7678100263852242,
+          "smile": 0.8701117318435754,
+          "surprise": 0.7461139896373057,
+          "sad": 0.5387205387205387
+        },
+        "per_class_f1": {
+          "neutral": 0.708029197080292,
+          "smile": 0.8799435028248588,
+          "surprise": 0.7519582245430809,
+          "sad": 0.5828779599271403
+        },
+        "confusion_matrix": [
+          [
+            291,
+            30,
+            18,
+            40
+          ],
+          [
+            38,
+            623,
+            13,
+            42
+          ],
+          [
+            32,
+            7,
+            144,
+            10
+          ],
+          [
+            82,
+            40,
+            15,
+            160
+          ]
+        ]
+      },
+      "test_metrics": {
+        "samples": 2667,
+        "labels": [
+          "neutral",
+          "smile",
+          "surprise",
+          "sad"
+        ],
+        "accuracy": 0.7705286839145107,
+        "macro_f1": 0.7343900101903325,
+        "weighted_f1": 0.771153521966243,
+        "per_class_recall": {
+          "neutral": 0.7588757396449705,
+          "smile": 0.859915611814346,
+          "surprise": 0.729483282674772,
+          "sad": 0.5932914046121593
+        },
+        "per_class_f1": {
+          "neutral": 0.7194950911640954,
+          "smile": 0.8758057584873228,
+          "surprise": 0.7283763277693475,
+          "sad": 0.613882863340564
+        },
+        "confusion_matrix": [
+          [
+            513,
+            29,
+            45,
+            89
+          ],
+          [
+            86,
+            1019,
+            25,
+            55
+          ],
+          [
+            46,
+            25,
+            240,
+            18
+          ],
+          [
+            105,
+            69,
+            20,
+            283
+          ]
+        ]
+      },
+      "pose_breakdown": {
+        "frontal_0_15": {
+          "samples": 2330,
+          "accuracy": 0.7811,
+          "macro_f1": 0.7418
+        },
+        "moderate_15_30": {
+          "samples": 319,
+          "accuracy": 0.7022,
+          "macro_f1": 0.6794
+        },
+        "large_30_plus": {
+          "samples": 18,
+          "accuracy": 0.6111,
+          "macro_f1": 0.4702
+        }
+      }
+    },
+    {
+      "backend": "hrffa",
+      "model_type": "mlp",
+      "feature_set": "landmarks_geo",
+      "feature_dim": 173,
+      "train_samples": 10562,
+      "val_samples": 1585,
+      "test_samples": 2667,
+      "val_metrics": {
+        "samples": 1585,
+        "labels": [
+          "neutral",
+          "smile",
+          "surprise",
+          "sad"
+        ],
+        "accuracy": 0.7331230283911672,
+        "macro_f1": 0.6876577278959464,
+        "weighted_f1": 0.7323911331299714,
+        "per_class_recall": {
+          "neutral": 0.6543535620052771,
+          "smile": 0.8729050279329609,
+          "surprise": 0.6683937823834197,
+          "sad": 0.5387205387205387
+        },
+        "per_class_f1": {
+          "neutral": 0.6441558441558441,
+          "smile": 0.8668515950069348,
+          "surprise": 0.6935483870967742,
+          "sad": 0.5460750853242321
+        },
+        "confusion_matrix": [
+          [
+            248,
+            41,
+            19,
+            71
+          ],
+          [
+            33,
+            625,
+            16,
+            42
+          ],
+          [
+            35,
+            13,
+            129,
+            16
+          ],
+          [
+            75,
+            47,
+            15,
+            160
+          ]
+        ]
+      },
+      "test_metrics": {
+        "samples": 2667,
+        "labels": [
+          "neutral",
+          "smile",
+          "surprise",
+          "sad"
+        ],
+        "accuracy": 0.7540307461567304,
+        "macro_f1": 0.7145486519257765,
+        "weighted_f1": 0.7532747382928044,
+        "per_class_recall": {
+          "neutral": 0.6701183431952663,
+          "smile": 0.8818565400843882,
+          "surprise": 0.6960486322188449,
+          "sad": 0.5953878406708596
+        },
+        "per_class_f1": {
+          "neutral": 0.6761194029850747,
+          "smile": 0.8719232373800584,
+          "surprise": 0.7178683385579937,
+          "sad": 0.5922836287799792
+        },
+        "confusion_matrix": [
+          [
+            453,
+            60,
+            43,
+            120
+          ],
+          [
+            67,
+            1045,
+            18,
+            55
+          ],
+          [
+            49,
+            28,
+            229,
+            23
+          ],
+          [
+            95,
+            79,
+            19,
+            284
+          ]
+        ]
+      },
+      "pose_breakdown": {
+        "frontal_0_15": {
+          "samples": 2330,
+          "accuracy": 0.7644,
+          "macro_f1": 0.7197
+        },
+        "moderate_15_30": {
+          "samples": 319,
+          "accuracy": 0.6865,
+          "macro_f1": 0.6776
+        },
+        "large_30_plus": {
+          "samples": 18,
+          "accuracy": 0.6111,
+          "macro_f1": 0.4596
+        }
+      }
+    },
+    {
+      "backend": "hrffa",
+      "model_type": "hgb",
+      "feature_set": "landmarks_geo",
+      "feature_dim": 173,
+      "train_samples": 10562,
+      "val_samples": 1585,
+      "test_samples": 2667,
+      "val_metrics": {
+        "samples": 1585,
+        "labels": [
+          "neutral",
+          "smile",
+          "surprise",
+          "sad"
+        ],
+        "accuracy": 0.7419558359621451,
+        "macro_f1": 0.6937779564734551,
+        "weighted_f1": 0.7371107410693023,
+        "per_class_recall": {
+          "neutral": 0.7335092348284961,
+          "smile": 0.88268156424581,
+          "surprise": 0.6787564766839378,
+          "sad": 0.45454545454545453
+        },
+        "per_class_f1": {
+          "neutral": 0.6714975845410628,
+          "smile": 0.8675360329444063,
+          "surprise": 0.7158469945355191,
+          "sad": 0.5202312138728323
+        },
+        "confusion_matrix": [
+          [
+            278,
+            36,
+            15,
+            50
+          ],
+          [
+            40,
+            632,
+            16,
+            28
+          ],
+          [
+            38,
+            15,
+            131,
+            9
+          ],
+          [
+            93,
+            58,
+            11,
+            135
+          ]
+        ]
+      },
+      "test_metrics": {
+        "samples": 2667,
+        "labels": [
+          "neutral",
+          "smile",
+          "surprise",
+          "sad"
+        ],
+        "accuracy": 0.7495313085864267,
+        "macro_f1": 0.7054240376031853,
+        "weighted_f1": 0.7466563403178651,
+        "per_class_recall": {
+          "neutral": 0.7440828402366864,
+          "smile": 0.870042194092827,
+          "surprise": 0.6869300911854104,
+          "sad": 0.5010482180293501
+        },
+        "per_class_f1": {
+          "neutral": 0.7119603680113235,
+          "smile": 0.8602419691280767,
+          "surprise": 0.7118110236220473,
+          "sad": 0.5376827896512936
+        },
+        "confusion_matrix": [
+          [
+            503,
+            41,
+            39,
+            93
+          ],
+          [
+            72,
+            1031,
+            23,
+            59
+          ],
+          [
+            43,
+            39,
+            226,
+            21
+          ],
+          [
+            119,
+            101,
+            18,
+            239
+          ]
+        ]
+      },
+      "pose_breakdown": {
+        "frontal_0_15": {
+          "samples": 2330,
+          "accuracy": 0.7592,
+          "macro_f1": 0.7107
+        },
+        "moderate_15_30": {
+          "samples": 319,
+          "accuracy": 0.6803,
+          "macro_f1": 0.6547
+        },
+        "large_30_plus": {
+          "samples": 18,
+          "accuracy": 0.7222,
+          "macro_f1": 0.5392
+        }
+      }
+    },
+    {
+      "backend": "mediapipe",
+      "model_type": "svm",
+      "feature_set": "landmarks_geo",
+      "feature_dim": 173,
+      "train_samples": 10304,
+      "val_samples": 1546,
+      "test_samples": 2586,
+      "val_metrics": {
+        "samples": 1546,
+        "labels": [
+          "neutral",
+          "smile",
+          "surprise",
+          "sad"
+        ],
+        "accuracy": 0.7671410090556274,
+        "macro_f1": 0.7333946906416966,
+        "weighted_f1": 0.7674587411864361,
+        "per_class_recall": {
+          "neutral": 0.7728531855955678,
+          "smile": 0.847457627118644,
+          "surprise": 0.7684210526315789,
+          "sad": 0.5609756097560976
+        },
+        "per_class_f1": {
+          "neutral": 0.7001254705144291,
+          "smile": 0.8683068017366136,
+          "surprise": 0.7506426735218509,
+          "sad": 0.6145038167938931
+        },
+        "confusion_matrix": [
+          [
+            279,
+            21,
+            23,
+            38
+          ],
+          [
+            58,
+            600,
+            17,
+            33
+          ],
+          [
+            25,
+            14,
+            146,
+            5
+          ],
+          [
+            74,
+            39,
+            13,
+            161
+          ]
+        ]
+      },
+      "test_metrics": {
+        "samples": 2586,
+        "labels": [
+          "neutral",
+          "smile",
+          "surprise",
+          "sad"
+        ],
+        "accuracy": 0.7722351121423047,
+        "macro_f1": 0.7403753969772902,
+        "weighted_f1": 0.7721337630538219,
+        "per_class_recall": {
+          "neutral": 0.7971698113207547,
+          "smile": 0.8481228668941979,
+          "surprise": 0.7304075235109718,
+          "sad": 0.5729847494553377
+        },
+        "per_class_f1": {
+          "neutral": 0.7331887201735358,
+          "smile": 0.8617251842219332,
+          "surprise": 0.762684124386252,
+          "sad": 0.6039035591274398
+        },
+        "confusion_matrix": [
+          [
+            507,
+            32,
+            22,
+            75
+          ],
+          [
+            99,
+            994,
+            26,
+            53
+          ],
+          [
+            41,
+            24,
+            233,
+            21
+          ],
+          [
+            100,
+            85,
+            11,
+            263
+          ]
+        ]
+      },
+      "pose_breakdown": {
+        "frontal_0_15": {
+          "samples": 2148,
+          "accuracy": 0.7784,
+          "macro_f1": 0.7474
+        },
+        "moderate_15_30": {
+          "samples": 422,
+          "accuracy": 0.7464,
+          "macro_f1": 0.7098
+        },
+        "large_30_plus": {
+          "samples": 16,
+          "accuracy": 0.625,
+          "macro_f1": 0.4681
+        }
+      }
+    },
+    {
+      "backend": "mediapipe",
+      "model_type": "mlp",
+      "feature_set": "landmarks_geo",
+      "feature_dim": 173,
+      "train_samples": 10304,
+      "val_samples": 1546,
+      "test_samples": 2586,
+      "val_metrics": {
+        "samples": 1546,
+        "labels": [
+          "neutral",
+          "smile",
+          "surprise",
+          "sad"
+        ],
+        "accuracy": 0.741267787839586,
+        "macro_f1": 0.7019898836951596,
+        "weighted_f1": 0.738097918313816,
+        "per_class_recall": {
+          "neutral": 0.6343490304709142,
+          "smile": 0.8728813559322034,
+          "surprise": 0.7526315789473684,
+          "sad": 0.5435540069686411
+        },
+        "per_class_f1": {
+          "neutral": 0.6432584269662921,
+          "smile": 0.8530020703933747,
+          "surprise": 0.7371134020618557,
+          "sad": 0.574585635359116
+        },
+        "confusion_matrix": [
+          [
+            229,
+            50,
+            25,
+            57
+          ],
+          [
+            41,
+            618,
+            15,
+            34
+          ],
+          [
+            18,
+            20,
+            143,
+            9
+          ],
+          [
+            63,
+            53,
+            15,
+            156
+          ]
+        ]
+      },
+      "test_metrics": {
+        "samples": 2586,
+        "labels": [
+          "neutral",
+          "smile",
+          "surprise",
+          "sad"
+        ],
+        "accuracy": 0.7409126063418406,
+        "macro_f1": 0.7024918478211335,
+        "weighted_f1": 0.739619527747909,
+        "per_class_recall": {
+          "neutral": 0.6540880503144654,
+          "smile": 0.8703071672354948,
+          "surprise": 0.7084639498432602,
+          "sad": 0.5533769063180828
+        },
+        "per_class_f1": {
+          "neutral": 0.6725949878738885,
+          "smile": 0.8514190317195326,
+          "surprise": 0.7373572593800979,
+          "sad": 0.5485961123110151
+        },
+        "confusion_matrix": [
+          [
+            416,
+            63,
+            35,
+            122
+          ],
+          [
+            66,
+            1020,
+            20,
+            66
+          ],
+          [
+            32,
+            36,
+            226,
+            25
+          ],
+          [
+            87,
+            105,
+            13,
+            254
+          ]
+        ]
+      },
+      "pose_breakdown": {
+        "frontal_0_15": {
+          "samples": 2148,
+          "accuracy": 0.7472,
+          "macro_f1": 0.708
+        },
+        "moderate_15_30": {
+          "samples": 422,
+          "accuracy": 0.7085,
+          "macro_f1": 0.6721
+        },
+        "large_30_plus": {
+          "samples": 16,
+          "accuracy": 0.75,
+          "macro_f1": 0.5523
+        }
+      }
+    },
+    {
+      "backend": "mediapipe",
+      "model_type": "svm",
+      "feature_set": "fused_blendshapes",
+      "feature_dim": 224,
+      "train_samples": 10304,
+      "val_samples": 1546,
+      "test_samples": 2586,
+      "val_metrics": {
+        "samples": 1546,
+        "labels": [
+          "neutral",
+          "smile",
+          "surprise",
+          "sad"
+        ],
+        "accuracy": 0.7690815006468306,
+        "macro_f1": 0.7371925695898727,
+        "weighted_f1": 0.7689108282653034,
+        "per_class_recall": {
+          "neutral": 0.7534626038781164,
+          "smile": 0.8516949152542372,
+          "surprise": 0.7842105263157895,
+          "sad": 0.5749128919860628
+        },
+        "per_class_f1": {
+          "neutral": 0.7046632124352331,
+          "smile": 0.8651362984218077,
+          "surprise": 0.7621483375959079,
+          "sad": 0.616822429906542
+        },
+        "confusion_matrix": [
+          [
+            272,
+            24,
+            26,
+            39
+          ],
+          [
+            52,
+            603,
+            15,
+            38
+          ],
+          [
+            20,
+            15,
+            149,
+            6
+          ],
+          [
+            67,
+            44,
+            11,
+            165
+          ]
+        ]
+      },
+      "test_metrics": {
+        "samples": 2586,
+        "labels": [
+          "neutral",
+          "smile",
+          "surprise",
+          "sad"
+        ],
+        "accuracy": 0.7660479505027069,
+        "macro_f1": 0.7359720916761598,
+        "weighted_f1": 0.7670402275387098,
+        "per_class_recall": {
+          "neutral": 0.7578616352201258,
+          "smile": 0.8464163822525598,
+          "surprise": 0.7429467084639498,
+          "sad": 0.5882352941176471
+        },
+        "per_class_f1": {
+          "neutral": 0.7177959791511541,
+          "smile": 0.8599913307325531,
+          "surprise": 0.7707317073170732,
+          "sad": 0.5953693495038589
+        },
+        "confusion_matrix": [
+          [
+            482,
+            38,
+            25,
+            91
+          ],
+          [
+            92,
+            992,
+            25,
+            63
+          ],
+          [
+            37,
+            21,
+            237,
+            24
+          ],
+          [
+            96,
+            84,
+            9,
+            270
+          ]
+        ]
+      },
+      "pose_breakdown": {
+        "frontal_0_15": {
+          "samples": 2148,
+          "accuracy": 0.7751,
+          "macro_f1": 0.7449
+        },
+        "moderate_15_30": {
+          "samples": 422,
+          "accuracy": 0.7204,
+          "macro_f1": 0.6935
+        },
+        "large_30_plus": {
+          "samples": 16,
+          "accuracy": 0.75,
+          "macro_f1": 0.5476
+        }
+      }
+    },
+    {
+      "backend": "mediapipe",
+      "model_type": "mlp",
+      "feature_set": "fused_blendshapes",
+      "feature_dim": 224,
+      "train_samples": 10304,
+      "val_samples": 1546,
+      "test_samples": 2586,
+      "val_metrics": {
+        "samples": 1546,
+        "labels": [
+          "neutral",
+          "smile",
+          "surprise",
+          "sad"
+        ],
+        "accuracy": 0.7335058214747736,
+        "macro_f1": 0.6962490337275625,
+        "weighted_f1": 0.7328163048851082,
+        "per_class_recall": {
+          "neutral": 0.6260387811634349,
+          "smile": 0.847457627118644,
+          "surprise": 0.7842105263157895,
+          "sad": 0.554006968641115
+        },
+        "per_class_f1": {
+          "neutral": 0.6312849162011173,
+          "smile": 0.851063829787234,
+          "surprise": 0.7358024691358025,
+          "sad": 0.5668449197860963
+        },
+        "confusion_matrix": [
+          [
+            226,
+            43,
+            32,
+            60
+          ],
+          [
+            43,
+            600,
+            15,
+            50
+          ],
+          [
+            20,
+            16,
+            149,
+            5
+          ],
+          [
+            66,
+            43,
+            19,
+            159
+          ]
+        ]
+      },
+      "test_metrics": {
+        "samples": 2586,
+        "labels": [
+          "neutral",
+          "smile",
+          "surprise",
+          "sad"
+        ],
+        "accuracy": 0.7451662799690641,
+        "macro_f1": 0.7145694783610267,
+        "weighted_f1": 0.7455358063309465,
+        "per_class_recall": {
+          "neutral": 0.6792452830188679,
+          "smile": 0.8464163822525598,
+          "surprise": 0.7272727272727273,
+          "sad": 0.5904139433551199
+        },
+        "per_class_f1": {
+          "neutral": 0.6819258089976322,
+          "smile": 0.842820730671198,
+          "surprise": 0.7544715447154472,
+          "sad": 0.5790598290598291
+        },
+        "confusion_matrix": [
+          [
+            432,
+            69,
+            32,
+            103
+          ],
+          [
+            80,
+            992,
+            21,
+            79
+          ],
+          [
+            30,
+            33,
+            232,
+            24
+          ],
+          [
+            89,
+            88,
+            11,
+            271
+          ]
+        ]
+      },
+      "pose_breakdown": {
+        "frontal_0_15": {
+          "samples": 2148,
+          "accuracy": 0.7523,
+          "macro_f1": 0.7241
+        },
+        "moderate_15_30": {
+          "samples": 422,
+          "accuracy": 0.7109,
+          "macro_f1": 0.6655
+        },
+        "large_30_plus": {
+          "samples": 16,
+          "accuracy": 0.6875,
+          "macro_f1": 0.6143
+        }
+      }
+    },
+    {
+      "backend": "mediapipe",
+      "model_type": "hgb",
+      "feature_set": "fused_blendshapes",
+      "feature_dim": 224,
+      "train_samples": 10304,
+      "val_samples": 1546,
+      "test_samples": 2586,
+      "val_metrics": {
+        "samples": 1546,
+        "labels": [
+          "neutral",
+          "smile",
+          "surprise",
+          "sad"
+        ],
+        "accuracy": 0.7554980595084088,
+        "macro_f1": 0.7162690366034735,
+        "weighted_f1": 0.7526075799796913,
+        "per_class_recall": {
+          "neutral": 0.739612188365651,
+          "smile": 0.865819209039548,
+          "surprise": 0.7473684210526316,
+          "sad": 0.5087108013937283
+        },
+        "per_class_f1": {
+          "neutral": 0.6828644501278772,
+          "smile": 0.8609550561797753,
+          "surprise": 0.7395833333333334,
+          "sad": 0.5816733067729084
+        },
+        "confusion_matrix": [
+          [
+            267,
+            36,
+            24,
+            34
+          ],
+          [
+            56,
+            613,
+            12,
+            27
+          ],
+          [
+            20,
+            20,
+            142,
+            8
+          ],
+          [
+            78,
+            47,
+            16,
+            146
+          ]
+        ]
+      },
+      "test_metrics": {
+        "samples": 2586,
+        "labels": [
+          "neutral",
+          "smile",
+          "surprise",
+          "sad"
+        ],
+        "accuracy": 0.7718484145398299,
+        "macro_f1": 0.741742993737999,
+        "weighted_f1": 0.7699758624851785,
+        "per_class_recall": {
+          "neutral": 0.7594339622641509,
+          "smile": 0.8651877133105802,
+          "surprise": 0.7554858934169278,
+          "sad": 0.5620915032679739
+        },
+        "per_class_f1": {
+          "neutral": 0.7274096385542169,
+          "smile": 0.8556962025316456,
+          "surprise": 0.7824675324675324,
+          "sad": 0.6013986013986014
+        },
+        "confusion_matrix": [
+          [
+            483,
+            54,
+            22,
+            77
+          ],
+          [
+            84,
+            1014,
+            23,
+            51
+          ],
+          [
+            29,
+            36,
+            241,
+            13
+          ],
+          [
+            96,
+            94,
+            11,
+            258
+          ]
+        ]
+      },
+      "pose_breakdown": {
+        "frontal_0_15": {
+          "samples": 2148,
+          "accuracy": 0.7793,
+          "macro_f1": 0.7498
+        },
+        "moderate_15_30": {
+          "samples": 422,
+          "accuracy": 0.737,
+          "macro_f1": 0.7019
+        },
+        "large_30_plus": {
+          "samples": 16,
+          "accuracy": 0.6875,
+          "macro_f1": 0.5058
+        }
+      }
+    }
+  ]
+}

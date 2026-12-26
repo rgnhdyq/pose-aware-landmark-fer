@@ -5,6 +5,17 @@ __pycache__/
 .env.*
 data/*
 !data/README.md
+!data/v8_pout_screen.csv
+outputs/snapshots/
+outputs/stability_logs/
 snapshot_*.jpg
 models/*.task
+models/*.onnx
+models/*.download
+models/trial_v8_pout.pt
+models/trial_v8_pout.pt.tmp
+outputs/trial_v8_pout.json
+outputs/history/trial_v8_pout.json
 *.log
+models/*.pt.tmp
+*.jsonl

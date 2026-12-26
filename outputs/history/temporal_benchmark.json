@@ -1,0 +1,66 @@
+{
+  "backend": "hrffa",
+  "episodes": 30,
+  "results": [
+    {
+      "strategy": "Raw (W=1)",
+      "window_size": 1,
+      "ema_alpha": null,
+      "hysteresis": 0.0,
+      "frame_accuracy": 0.7621,
+      "intra_segment_flip_rate": 0.1206,
+      "mean_transition_latency_frames": 1.37,
+      "segment_trend_accuracy": 0.9667
+    },
+    {
+      "strategy": "MA (W=5)",
+      "window_size": 5,
+      "ema_alpha": null,
+      "hysteresis": 0.0,
+      "frame_accuracy": 0.7748,
+      "intra_segment_flip_rate": 0.0517,
+      "mean_transition_latency_frames": 4.19,
+      "segment_trend_accuracy": 0.9667
+    },
+    {
+      "strategy": "MA (W=7+Hyst)",
+      "window_size": 7,
+      "ema_alpha": null,
+      "hysteresis": 0.12,
+      "frame_accuracy": 0.7736,
+      "intra_segment_flip_rate": 0.031,
+      "mean_transition_latency_frames": 8.22,
+      "segment_trend_accuracy": 0.95
+    },
+    {
+      "strategy": "MA (W=11+Hyst)",
+      "window_size": 11,
+      "ema_alpha": null,
+      "hysteresis": 0.14,
+      "frame_accuracy": 0.771,
+      "intra_segment_flip_rate": 0.0248,
+      "mean_transition_latency_frames": 11.71,
+      "segment_trend_accuracy": 0.95
+    },
+    {
+      "strategy": "EMA (0.25+Hyst)",
+      "window_size": 7,
+      "ema_alpha": 0.25,
+      "hysteresis": 0.06,
+      "frame_accuracy": 0.7985,
+      "intra_segment_flip_rate": 0.0363,
+      "mean_transition_latency_frames": 4.77,
+      "segment_trend_accuracy": 0.9667
+    },
+    {
+      "strategy": "EMA (0.18+3f)",
+      "window_size": 9,
+      "ema_alpha": 0.18,
+      "hysteresis": 0.12,
+      "frame_accuracy": 0.8024,
+      "intra_segment_flip_rate": 0.022,
+      "mean_transition_latency_frames": 8.67,
+      "segment_trend_accuracy": 0.9611
+    }
+  ]
+}

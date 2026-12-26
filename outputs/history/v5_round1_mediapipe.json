@@ -1,0 +1,1543 @@
+{
+  "backend": "mediapipe",
+  "classes": [
+    "neutral",
+    "smile",
+    "surprise",
+    "sad",
+    "anger",
+    "disgust",
+    "fear"
+  ],
+  "model_file": "deploy_v5_mediapipe_seven.pkl",
+  "feature_set": "fused_blendshapes",
+  "training_rows_after_augmentation": 26798,
+  "shares": {
+    "v4": 0.0,
+    "mlp": 1.0,
+    "hgb": 0.0
+  },
+  "score_weights": {
+    "neutral": 1.0,
+    "smile": 1.0,
+    "surprise": 1.0,
+    "sad": 1.15,
+    "anger": 1.0,
+    "disgust": 1.45,
+    "fear": 1.45
+  },
+  "validation_objective": 0.7111375299384015,
+  "protocol": "No personal calibration. Subject-held-out CK+ originals and V_Expression, historical RAF image split. One frame per prediction, missed detections count as errors.",
+  "fit": {
+    "raf": {
+      "images": 9553,
+      "people": null,
+      "counts": {
+        "smile": 3776,
+        "neutral": 1926,
+        "sad": 1526,
+        "surprise": 1014,
+        "disgust": 567,
+        "anger": 526,
+        "fear": 218
+      }
+    },
+    "ck": {
+      "images": 567,
+      "people": 63,
+      "counts": {
+        "surprise": 150,
+        "smile": 126,
+        "disgust": 108,
+        "anger": 84,
+        "sad": 54,
+        "fear": 45
+      }
+    },
+    "vexpr": {
+      "images": 532,
+      "people": 76,
+      "counts": {
+        "neutral": 76,
+        "smile": 76,
+        "sad": 76,
+        "fear": 76,
+        "anger": 76,
+        "surprise": 76,
+        "disgust": 76
+      }
+    }
+  },
+  "validation": {
+    "raf": {
+      "v4": {
+        "samples": 1194,
+        "labels": [
+          "neutral",
+          "smile",
+          "surprise",
+          "sad",
+          "anger",
+          "disgust",
+          "fear"
+        ],
+        "accuracy": 0.6901172529313233,
+        "macro_f1": 0.5855325872266455,
+        "weighted_f1": 0.6898006951486292,
+        "per_class_recall": {
+          "neutral": 0.7459016393442623,
+          "smile": 0.8072033898305084,
+          "surprise": 0.6929133858267716,
+          "sad": 0.5396825396825397,
+          "anger": 0.5692307692307692,
+          "disgust": 0.3142857142857143,
+          "fear": 0.4444444444444444
+        },
+        "per_class_f1": {
+          "neutral": 0.663023679417122,
+          "smile": 0.8382838283828383,
+          "surprise": 0.6848249027237354,
+          "sad": 0.5589041095890411,
+          "anger": 0.5522388059701493,
+          "disgust": 0.3728813559322034,
+          "fear": 0.42857142857142855
+        },
+        "confusion_matrix": [
+          [
+            182,
+            9,
+            15,
+            23,
+            5,
+            10,
+            0,
+            0
+          ],
+          [
+            37,
+            381,
+            4,
+            30,
+            7,
+            5,
+            8,
+            0
+          ],
+          [
+            20,
+            5,
+            88,
+            4,
+            6,
+            1,
+            3,
+            0
+          ],
+          [
+            40,
+            19,
+            11,
+            102,
+            8,
+            5,
+            4,
+            0
+          ],
+          [
+            5,
+            8,
+            4,
+            5,
+            37,
+            4,
+            2,
+            0
+          ],
+          [
+            20,
+            7,
+            4,
+            11,
+            6,
+            22,
+            0,
+            0
+          ],
+          [
+            1,
+            8,
+            4,
+            1,
+            0,
+            1,
+            12,
+            0
+          ]
+        ],
+        "people": null,
+        "no_face": 0,
+        "counts": {
+          "smile": 472,
+          "neutral": 244,
+          "sad": 189,
+          "surprise": 127,
+          "disgust": 70,
+          "anger": 65,
+          "fear": 27
+        },
+        "confusion_columns": [
+          "neutral",
+          "smile",
+          "surprise",
+          "sad",
+          "anger",
+          "disgust",
+          "fear",
+          "no_face"
+        ]
+      },
+      "v5": {
+        "samples": 1194,
+        "labels": [
+          "neutral",
+          "smile",
+          "surprise",
+          "sad",
+          "anger",
+          "disgust",
+          "fear"
+        ],
+        "accuracy": 0.6850921273031826,
+        "macro_f1": 0.5916701603985927,
+        "weighted_f1": 0.688642483908044,
+        "per_class_recall": {
+          "neutral": 0.7336065573770492,
+          "smile": 0.788135593220339,
+          "surprise": 0.7165354330708661,
+          "sad": 0.5185185185185185,
+          "anger": 0.5846153846153846,
+          "disgust": 0.38571428571428573,
+          "fear": 0.48148148148148145
+        },
+        "per_class_f1": {
+          "neutral": 0.6415770609318996,
+          "smile": 0.8331466965285554,
+          "surprise": 0.7165354330708661,
+          "sad": 0.5490196078431373,
+          "anger": 0.5891472868217055,
+          "disgust": 0.40601503759398494,
+          "fear": 0.40625
+        },
+        "confusion_matrix": [
+          [
+            179,
+            7,
+            12,
+            28,
+            5,
+            11,
+            2,
+            0
+          ],
+          [
+            44,
+            372,
+            4,
+            29,
+            7,
+            6,
+            10,
+            0
+          ],
+          [
+            17,
+            2,
+            91,
+            3,
+            5,
+            3,
+            6,
+            0
+          ],
+          [
+            46,
+            20,
+            10,
+            98,
+            5,
+            8,
+            2,
+            0
+          ],
+          [
+            5,
+            7,
+            3,
+            3,
+            38,
+            5,
+            4,
+            0
+          ],
+          [
+            23,
+            6,
+            4,
+            6,
+            4,
+            27,
+            0,
+            0
+          ],
+          [
+            0,
+            7,
+            3,
+            1,
+            0,
+            3,
+            13,
+            0
+          ]
+        ],
+        "people": null,
+        "no_face": 0,
+        "counts": {
+          "smile": 472,
+          "neutral": 244,
+          "sad": 189,
+          "surprise": 127,
+          "disgust": 70,
+          "anger": 65,
+          "fear": 27
+        },
+        "confusion_columns": [
+          "neutral",
+          "smile",
+          "surprise",
+          "sad",
+          "anger",
+          "disgust",
+          "fear",
+          "no_face"
+        ]
+      }
+    },
+    "ck": {
+      "v4": {
+        "samples": 186,
+        "labels": [
+          "smile",
+          "surprise",
+          "sad",
+          "anger",
+          "disgust",
+          "fear"
+        ],
+        "accuracy": 0.5698924731182796,
+        "macro_f1": 0.4208423975916848,
+        "weighted_f1": 0.542755553121437,
+        "per_class_recall": {
+          "smile": 0.9047619047619048,
+          "surprise": 0.9803921568627451,
+          "sad": 0.6666666666666666,
+          "anger": 0.0,
+          "disgust": 0.2222222222222222,
+          "fear": 0.0
+        },
+        "per_class_f1": {
+          "smile": 0.7835051546391752,
+          "surprise": 0.9523809523809523,
+          "sad": 0.425531914893617,
+          "anger": 0.0,
+          "disgust": 0.36363636363636365,
+          "fear": 0.0
+        },
+        "confusion_matrix": [
+          [
+            0,
+            38,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            50,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            5,
+            0,
+            0,
+            10,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            17,
+            4,
+            1,
+            5,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            13,
+            7,
+            0,
+            6,
+            2,
+            8,
+            0,
+            0
+          ],
+          [
+            0,
+            5,
+            3,
+            7,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "people": 23,
+        "no_face": 0,
+        "counts": {
+          "surprise": 51,
+          "smile": 42,
+          "disgust": 36,
+          "anger": 27,
+          "fear": 15,
+          "sad": 15
+        },
+        "confusion_columns": [
+          "neutral",
+          "smile",
+          "surprise",
+          "sad",
+          "anger",
+          "disgust",
+          "fear",
+          "no_face"
+        ]
+      },
+      "v5": {
+        "samples": 186,
+        "labels": [
+          "smile",
+          "surprise",
+          "sad",
+          "anger",
+          "disgust",
+          "fear"
+        ],
+        "accuracy": 0.8118279569892473,
+        "macro_f1": 0.7425023238766458,
+        "weighted_f1": 0.814228150662847,
+        "per_class_recall": {
+          "smile": 0.8571428571428571,
+          "surprise": 1.0,
+          "sad": 0.4,
+          "anger": 0.37037037037037035,
+          "disgust": 0.9166666666666666,
+          "fear": 1.0
+        },
+        "per_class_f1": {
+          "smile": 0.9230769230769231,
+          "surprise": 1.0,
+          "sad": 0.5714285714285714,
+          "anger": 0.5128205128205128,
+          "disgust": 0.8354430379746836,
+          "fear": 0.6122448979591837
+        },
+        "confusion_matrix": [
+          [
+            0,
+            36,
+            0,
+            0,
+            0,
+            0,
+            6,
+            0
+          ],
+          [
+            0,
+            0,
+            51,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            3,
+            0,
+            0,
+            6,
+            0,
+            1,
+            5,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            10,
+            9,
+            7,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            2,
+            33,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            15,
+            0
+          ]
+        ],
+        "people": 23,
+        "no_face": 0,
+        "counts": {
+          "surprise": 51,
+          "smile": 42,
+          "disgust": 36,
+          "anger": 27,
+          "fear": 15,
+          "sad": 15
+        },
+        "confusion_columns": [
+          "neutral",
+          "smile",
+          "surprise",
+          "sad",
+          "anger",
+          "disgust",
+          "fear",
+          "no_face"
+        ]
+      }
+    },
+    "vexpr": {
+      "v4": {
+        "samples": 133,
+        "labels": [
+          "neutral",
+          "smile",
+          "surprise",
+          "sad",
+          "anger",
+          "disgust",
+          "fear"
+        ],
+        "accuracy": 0.42857142857142855,
+        "macro_f1": 0.3368810089540487,
+        "weighted_f1": 0.33688100895404866,
+        "per_class_recall": {
+          "neutral": 0.8421052631578947,
+          "smile": 0.8947368421052632,
+          "surprise": 0.8421052631578947,
+          "sad": 0.21052631578947367,
+          "anger": 0.15789473684210525,
+          "disgust": 0.0,
+          "fear": 0.05263157894736842
+        },
+        "per_class_f1": {
+          "neutral": 0.5079365079365079,
+          "smile": 0.6938775510204082,
+          "surprise": 0.5614035087719298,
+          "sad": 0.2222222222222222,
+          "anger": 0.2727272727272727,
+          "disgust": 0.0,
+          "fear": 0.1
+        },
+        "confusion_matrix": [
+          [
+            16,
+            2,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            17,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            3,
+            16,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            10,
+            5,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            1,
+            11,
+            2,
+            3,
+            0,
+            0,
+            0
+          ],
+          [
+            12,
+            1,
+            0,
+            6,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            3,
+            1,
+            11,
+            3,
+            0,
+            0,
+            1,
+            0
+          ]
+        ],
+        "people": 19,
+        "no_face": 0,
+        "counts": {
+          "neutral": 19,
+          "smile": 19,
+          "sad": 19,
+          "fear": 19,
+          "anger": 19,
+          "surprise": 19,
+          "disgust": 19
+        },
+        "confusion_columns": [
+          "neutral",
+          "smile",
+          "surprise",
+          "sad",
+          "anger",
+          "disgust",
+          "fear",
+          "no_face"
+        ]
+      },
+      "v5": {
+        "samples": 133,
+        "labels": [
+          "neutral",
+          "smile",
+          "surprise",
+          "sad",
+          "anger",
+          "disgust",
+          "fear"
+        ],
+        "accuracy": 0.8421052631578947,
+        "macro_f1": 0.8479351885681808,
+        "weighted_f1": 0.847935188568181,
+        "per_class_recall": {
+          "neutral": 0.6842105263157895,
+          "smile": 0.8947368421052632,
+          "surprise": 0.7368421052631579,
+          "sad": 0.8421052631578947,
+          "anger": 0.8947368421052632,
+          "disgust": 0.8947368421052632,
+          "fear": 0.9473684210526315
+        },
+        "per_class_f1": {
+          "neutral": 0.8125,
+          "smile": 0.9444444444444444,
+          "surprise": 0.8235294117647058,
+          "sad": 0.8888888888888888,
+          "anger": 0.9444444444444444,
+          "disgust": 0.7391304347826086,
+          "fear": 0.782608695652174
+        },
+        "confusion_matrix": [
+          [
+            13,
+            0,
+            0,
+            0,
+            0,
+            5,
+            1,
+            0
+          ],
+          [
+            0,
+            17,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            0,
+            14,
+            0,
+            0,
+            0,
+            5,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            16,
+            0,
+            3,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            17,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            0,
+            17,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            18,
+            0
+          ]
+        ],
+        "people": 19,
+        "no_face": 0,
+        "counts": {
+          "neutral": 19,
+          "smile": 19,
+          "sad": 19,
+          "fear": 19,
+          "anger": 19,
+          "surprise": 19,
+          "disgust": 19
+        },
+        "confusion_columns": [
+          "neutral",
+          "smile",
+          "surprise",
+          "sad",
+          "anger",
+          "disgust",
+          "fear",
+          "no_face"
+        ]
+      }
+    }
+  },
+  "test": {
+    "raf": {
+      "v4": {
+        "samples": 2964,
+        "labels": [
+          "neutral",
+          "smile",
+          "surprise",
+          "sad",
+          "anger",
+          "disgust",
+          "fear"
+        ],
+        "accuracy": 0.6960188933873145,
+        "macro_f1": 0.5858364138405416,
+        "weighted_f1": 0.6942989497389283,
+        "per_class_recall": {
+          "neutral": 0.6918238993710691,
+          "smile": 0.8276450511945392,
+          "surprise": 0.6990595611285266,
+          "sad": 0.5708061002178649,
+          "anger": 0.58,
+          "disgust": 0.3821656050955414,
+          "fear": 0.29577464788732394
+        },
+        "per_class_f1": {
+          "neutral": 0.6712433257055682,
+          "smile": 0.8304794520547946,
+          "surprise": 0.7068145800316957,
+          "sad": 0.5598290598290598,
+          "anger": 0.5523809523809524,
+          "disgust": 0.43010752688172044,
+          "fear": 0.35
+        },
+        "confusion_matrix": [
+          [
+            440,
+            51,
+            25,
+            99,
+            8,
+            12,
+            1,
+            0
+          ],
+          [
+            76,
+            970,
+            24,
+            64,
+            14,
+            19,
+            5,
+            0
+          ],
+          [
+            24,
+            24,
+            223,
+            16,
+            16,
+            6,
+            10,
+            0
+          ],
+          [
+            80,
+            67,
+            11,
+            262,
+            18,
+            17,
+            4,
+            0
+          ],
+          [
+            14,
+            16,
+            10,
+            9,
+            87,
+            7,
+            7,
+            0
+          ],
+          [
+            38,
+            21,
+            6,
+            19,
+            12,
+            60,
+            1,
+            0
+          ],
+          [
+            3,
+            15,
+            13,
+            8,
+            10,
+            1,
+            21,
+            0
+          ]
+        ],
+        "people": null,
+        "no_face": 0,
+        "counts": {
+          "smile": 1172,
+          "neutral": 636,
+          "sad": 459,
+          "surprise": 319,
+          "disgust": 157,
+          "anger": 150,
+          "fear": 71
+        },
+        "confusion_columns": [
+          "neutral",
+          "smile",
+          "surprise",
+          "sad",
+          "anger",
+          "disgust",
+          "fear",
+          "no_face"
+        ]
+      },
+      "v5": {
+        "samples": 2964,
+        "labels": [
+          "neutral",
+          "smile",
+          "surprise",
+          "sad",
+          "anger",
+          "disgust",
+          "fear"
+        ],
+        "accuracy": 0.6835357624831309,
+        "macro_f1": 0.5764351454632488,
+        "weighted_f1": 0.6902102411801769,
+        "per_class_recall": {
+          "neutral": 0.7248427672955975,
+          "smile": 0.78839590443686,
+          "surprise": 0.6520376175548589,
+          "sad": 0.5381263616557734,
+          "anger": 0.5733333333333334,
+          "disgust": 0.45222929936305734,
+          "fear": 0.4084507042253521
+        },
+        "per_class_f1": {
+          "neutral": 0.6710334788937409,
+          "smile": 0.82907133243607,
+          "surprise": 0.7003367003367004,
+          "sad": 0.5519553072625698,
+          "anger": 0.5477707006369427,
+          "disgust": 0.42136498516320475,
+          "fear": 0.31351351351351353
+        },
+        "confusion_matrix": [
+          [
+            461,
+            25,
+            18,
+            81,
+            7,
+            39,
+            5,
+            0
+          ],
+          [
+            90,
+            924,
+            19,
+            63,
+            21,
+            30,
+            25,
+            0
+          ],
+          [
+            30,
+            12,
+            208,
+            14,
+            20,
+            7,
+            28,
+            0
+          ],
+          [
+            100,
+            59,
+            9,
+            247,
+            8,
+            19,
+            17,
+            0
+          ],
+          [
+            13,
+            13,
+            9,
+            6,
+            86,
+            13,
+            10,
+            0
+          ],
+          [
+            39,
+            14,
+            5,
+            18,
+            10,
+            71,
+            0,
+            0
+          ],
+          [
+            5,
+            10,
+            7,
+            7,
+            12,
+            1,
+            29,
+            0
+          ]
+        ],
+        "people": null,
+        "no_face": 0,
+        "counts": {
+          "smile": 1172,
+          "neutral": 636,
+          "sad": 459,
+          "surprise": 319,
+          "disgust": 157,
+          "anger": 150,
+          "fear": 71
+        },
+        "confusion_columns": [
+          "neutral",
+          "smile",
+          "surprise",
+          "sad",
+          "anger",
+          "disgust",
+          "fear",
+          "no_face"
+        ]
+      }
+    },
+    "ck": {
+      "v4": {
+        "samples": 174,
+        "labels": [
+          "smile",
+          "surprise",
+          "sad",
+          "anger",
+          "disgust",
+          "fear"
+        ],
+        "accuracy": 0.5747126436781609,
+        "macro_f1": 0.4569762055923882,
+        "weighted_f1": 0.5651299002957916,
+        "per_class_recall": {
+          "smile": 1.0,
+          "surprise": 0.8958333333333334,
+          "sad": 0.4666666666666667,
+          "anger": 0.0,
+          "disgust": 0.2727272727272727,
+          "fear": 0.13333333333333333
+        },
+        "per_class_f1": {
+          "smile": 0.8041237113402062,
+          "surprise": 0.9148936170212766,
+          "sad": 0.358974358974359,
+          "anger": 0.0,
+          "disgust": 0.42857142857142855,
+          "fear": 0.23529411764705882
+        },
+        "confusion_matrix": [
+          [
+            0,
+            39,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            1,
+            43,
+            2,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            8,
+            0,
+            0,
+            7,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            11,
+            3,
+            2,
+            8,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            14,
+            9,
+            0,
+            1,
+            0,
+            9,
+            0,
+            0
+          ],
+          [
+            0,
+            6,
+            1,
+            6,
+            0,
+            0,
+            2,
+            0
+          ]
+        ],
+        "people": 20,
+        "no_face": 0,
+        "counts": {
+          "surprise": 48,
+          "smile": 39,
+          "disgust": 33,
+          "anger": 24,
+          "fear": 15,
+          "sad": 15
+        },
+        "confusion_columns": [
+          "neutral",
+          "smile",
+          "surprise",
+          "sad",
+          "anger",
+          "disgust",
+          "fear",
+          "no_face"
+        ]
+      },
+      "v5": {
+        "samples": 174,
+        "labels": [
+          "smile",
+          "surprise",
+          "sad",
+          "anger",
+          "disgust",
+          "fear"
+        ],
+        "accuracy": 0.7701149425287356,
+        "macro_f1": 0.7047270744566072,
+        "weighted_f1": 0.7921098323312065,
+        "per_class_recall": {
+          "smile": 1.0,
+          "surprise": 0.9166666666666666,
+          "sad": 0.26666666666666666,
+          "anger": 0.375,
+          "disgust": 0.7878787878787878,
+          "fear": 0.8
+        },
+        "per_class_f1": {
+          "smile": 0.9629629629629629,
+          "surprise": 0.9565217391304348,
+          "sad": 0.25,
+          "anger": 0.5142857142857142,
+          "disgust": 0.8387096774193549,
+          "fear": 0.7058823529411765
+        },
+        "confusion_matrix": [
+          [
+            0,
+            39,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            3,
+            0,
+            44,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            3,
+            0,
+            0,
+            4,
+            1,
+            1,
+            6,
+            0
+          ],
+          [
+            3,
+            0,
+            0,
+            10,
+            9,
+            2,
+            0,
+            0
+          ],
+          [
+            3,
+            0,
+            0,
+            3,
+            1,
+            26,
+            0,
+            0
+          ],
+          [
+            0,
+            3,
+            0,
+            0,
+            0,
+            0,
+            12,
+            0
+          ]
+        ],
+        "people": 20,
+        "no_face": 0,
+        "counts": {
+          "surprise": 48,
+          "smile": 39,
+          "disgust": 33,
+          "anger": 24,
+          "fear": 15,
+          "sad": 15
+        },
+        "confusion_columns": [
+          "neutral",
+          "smile",
+          "surprise",
+          "sad",
+          "anger",
+          "disgust",
+          "fear",
+          "no_face"
+        ]
+      }
+    },
+    "vexpr": {
+      "v4": {
+        "samples": 224,
+        "labels": [
+          "neutral",
+          "smile",
+          "surprise",
+          "sad",
+          "anger",
+          "disgust",
+          "fear"
+        ],
+        "accuracy": 0.4330357142857143,
+        "macro_f1": 0.31458670234344177,
+        "weighted_f1": 0.31458670234344177,
+        "per_class_recall": {
+          "neutral": 0.90625,
+          "smile": 0.96875,
+          "surprise": 0.90625,
+          "sad": 0.21875,
+          "anger": 0.03125,
+          "disgust": 0.0,
+          "fear": 0.0
+        },
+        "per_class_f1": {
+          "neutral": 0.4715447154471545,
+          "smile": 0.8157894736842105,
+          "surprise": 0.6041666666666666,
+          "sad": 0.25,
+          "anger": 0.06060606060606061,
+          "disgust": 0.0,
+          "fear": 0.0
+        },
+        "confusion_matrix": [
+          [
+            29,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            31,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            2,
+            29,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            23,
+            2,
+            0,
+            7,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            3,
+            19,
+            9,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            25,
+            2,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            13,
+            1,
+            16,
+            2,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "people": 32,
+        "no_face": 0,
+        "counts": {
+          "neutral": 32,
+          "smile": 32,
+          "sad": 32,
+          "fear": 32,
+          "anger": 32,
+          "surprise": 32,
+          "disgust": 32
+        },
+        "confusion_columns": [
+          "neutral",
+          "smile",
+          "surprise",
+          "sad",
+          "anger",
+          "disgust",
+          "fear",
+          "no_face"
+        ]
+      },
+      "v5": {
+        "samples": 224,
+        "labels": [
+          "neutral",
+          "smile",
+          "surprise",
+          "sad",
+          "anger",
+          "disgust",
+          "fear"
+        ],
+        "accuracy": 0.8035714285714286,
+        "macro_f1": 0.8081086779977221,
+        "weighted_f1": 0.8081086779977221,
+        "per_class_recall": {
+          "neutral": 0.75,
+          "smile": 0.875,
+          "surprise": 0.75,
+          "sad": 0.78125,
+          "anger": 0.8125,
+          "disgust": 0.84375,
+          "fear": 0.8125
+        },
+        "per_class_f1": {
+          "neutral": 0.75,
+          "smile": 0.9333333333333333,
+          "surprise": 0.7741935483870968,
+          "sad": 0.8620689655172413,
+          "anger": 0.8524590163934426,
+          "disgust": 0.72,
+          "fear": 0.7647058823529411
+        },
+        "confusion_matrix": [
+          [
+            24,
+            0,
+            0,
+            0,
+            0,
+            8,
+            0,
+            0
+          ],
+          [
+            0,
+            28,
+            0,
+            1,
+            0,
+            0,
+            3,
+            0
+          ],
+          [
+            0,
+            0,
+            24,
+            0,
+            3,
+            0,
+            5,
+            0
+          ],
+          [
+            2,
+            0,
+            0,
+            25,
+            0,
+            5,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            3,
+            0,
+            26,
+            1,
+            2,
+            0
+          ],
+          [
+            5,
+            0,
+            0,
+            0,
+            0,
+            27,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            3,
+            0,
+            0,
+            2,
+            26,
+            0
+          ]
+        ],
+        "people": 32,
+        "no_face": 0,
+        "counts": {
+          "neutral": 32,
+          "smile": 32,
+          "sad": 32,
+          "fear": 32,
+          "anger": 32,
+          "surprise": 32,
+          "disgust": 32
+        },
+        "confusion_columns": [
+          "neutral",
+          "smile",
+          "surprise",
+          "sad",
+          "anger",
+          "disgust",
+          "fear",
+          "no_face"
+        ]
+      }
+    }
+  }
+}

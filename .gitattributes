@@ -3,3 +3,5 @@
 *.md text eol=lf
 *.bat text eol=crlf
 *.pkl binary
+*.pt binary
+*.png binary

@@ -1,0 +1,470 @@
+[
+  {
+    "backend": "mediapipe",
+    "model_type": "hgb",
+    "feature_set": "fused_blendshapes",
+    "split_counts": {
+      "fit": 8240,
+      "calibration": 1035,
+      "validation": 1029,
+      "historical_test": 2586
+    },
+    "train_augmented": 24664,
+    "validation_candidates": [
+      {
+        "sad_weight_factor": 1.0,
+        "validation": {
+          "samples": 1029,
+          "labels": [
+            "neutral",
+            "smile",
+            "surprise",
+            "sad"
+          ],
+          "accuracy": 0.7560738581146744,
+          "macro_f1": 0.7050212383209462,
+          "weighted_f1": 0.7468465561632595,
+          "per_class_recall": {
+            "neutral": 0.8125,
+            "smile": 0.8837209302325582,
+            "surprise": 0.6666666666666666,
+            "sad": 0.4263157894736842
+          },
+          "per_class_f1": {
+            "neutral": 0.7317073170731707,
+            "smile": 0.8539325842696629,
+            "surprise": 0.711864406779661,
+            "sad": 0.5225806451612903
+          },
+          "confusion_matrix": [
+            [
+              195,
+              23,
+              6,
+              16
+            ],
+            [
+              25,
+              418,
+              10,
+              20
+            ],
+            [
+              25,
+              14,
+              84,
+              3
+            ],
+            [
+              48,
+              51,
+              10,
+              81
+            ]
+          ]
+        },
+        "selection_score": 0.6214096036667676
+      },
+      {
+        "sad_weight_factor": 1.5,
+        "validation": {
+          "samples": 1029,
+          "labels": [
+            "neutral",
+            "smile",
+            "surprise",
+            "sad"
+          ],
+          "accuracy": 0.7580174927113703,
+          "macro_f1": 0.7053845136568688,
+          "weighted_f1": 0.7482320011176901,
+          "per_class_recall": {
+            "neutral": 0.7875,
+            "smile": 0.8985200845665962,
+            "surprise": 0.6825396825396826,
+            "sad": 0.42105263157894735
+          },
+          "per_class_f1": {
+            "neutral": 0.7186311787072244,
+            "smile": 0.8620689655172413,
+            "surprise": 0.7196652719665272,
+            "sad": 0.5211726384364821
+          },
+          "confusion_matrix": [
+            [
+              189,
+              23,
+              10,
+              18
+            ],
+            [
+              24,
+              425,
+              8,
+              16
+            ],
+            [
+              24,
+              13,
+              86,
+              3
+            ],
+            [
+              49,
+              52,
+              9,
+              80
+            ]
+          ]
+        },
+        "selection_score": 0.6200849490334923
+      }
+    ],
+    "selected_sad_weight_factor": 1.0,
+    "rejection_threshold": 0.5,
+    "validation_coverage": 0.8658892128279884,
+    "validation_accepted_accuracy": 0.7912457912457912,
+    "historical_test": {
+      "samples": 2586,
+      "labels": [
+        "neutral",
+        "smile",
+        "surprise",
+        "sad"
+      ],
+      "accuracy": 0.7617942768754834,
+      "macro_f1": 0.7348306837552596,
+      "weighted_f1": 0.7650320281250965,
+      "per_class_recall": {
+        "neutral": 0.6682389937106918,
+        "smile": 0.8515358361774744,
+        "surprise": 0.7115987460815048,
+        "sad": 0.6971677559912854
+      },
+      "per_class_f1": {
+        "neutral": 0.689375506893755,
+        "smile": 0.8622030237580993,
+        "surprise": 0.7681895093062606,
+        "sad": 0.6195546950629235
+      },
+      "confusion_matrix": [
+        [
+          425,
+          47,
+          20,
+          144
+        ],
+        [
+          72,
+          998,
+          20,
+          82
+        ],
+        [
+          30,
+          34,
+          227,
+          28
+        ],
+        [
+          70,
+          64,
+          5,
+          320
+        ]
+      ]
+    },
+    "historical_test_coverage": 0.8785769528228925,
+    "historical_test_accepted_accuracy": 0.8045774647887324,
+    "split_limit": "image-hash disjoint, not person-disjoint; historical test previously used in development",
+    "class_score_weights": {
+      "sad": 1.75
+    },
+    "validation_adjusted": {
+      "samples": 1029,
+      "labels": [
+        "neutral",
+        "smile",
+        "surprise",
+        "sad"
+      ],
+      "accuracy": 0.7444120505344995,
+      "macro_f1": 0.7054048130835706,
+      "weighted_f1": 0.7450264838053557,
+      "per_class_recall": {
+        "neutral": 0.7083333333333334,
+        "smile": 0.8520084566596194,
+        "surprise": 0.6428571428571429,
+        "sad": 0.5894736842105263
+      },
+      "per_class_f1": {
+        "neutral": 0.7010309278350515,
+        "smile": 0.8493150684931506,
+        "surprise": 0.7012987012987013,
+        "sad": 0.5699745547073791
+      },
+      "confusion_matrix": [
+        [
+          170,
+          21,
+          6,
+          43
+        ],
+        [
+          21,
+          403,
+          10,
+          39
+        ],
+        [
+          22,
+          14,
+          81,
+          9
+        ],
+        [
+          32,
+          38,
+          8,
+          112
+        ]
+      ]
+    },
+    "model_file": "deploy_v3_mp_fused_hgb.pkl",
+    "min_visible_ratio": 0.941
+  },
+  {
+    "backend": "hrffa",
+    "model_type": "svm",
+    "feature_set": "landmarks_geo",
+    "split_counts": {
+      "fit": 8449,
+      "calibration": 1056,
+      "validation": 1057,
+      "historical_test": 2667
+    },
+    "train_augmented": 25310,
+    "validation_candidates": [
+      {
+        "sad_weight_factor": 1.0,
+        "validation": {
+          "samples": 1057,
+          "labels": [
+            "neutral",
+            "smile",
+            "surprise",
+            "sad"
+          ],
+          "accuracy": 0.759697256385998,
+          "macro_f1": 0.706649834019347,
+          "weighted_f1": 0.752956785013728,
+          "per_class_recall": {
+            "neutral": 0.8063241106719368,
+            "smile": 0.8909853249475891,
+            "surprise": 0.6821705426356589,
+            "sad": 0.43434343434343436
+          },
+          "per_class_f1": {
+            "neutral": 0.7157894736842105,
+            "smile": 0.8817427385892116,
+            "surprise": 0.7125506072874493,
+            "sad": 0.5165165165165165
+          },
+          "confusion_matrix": [
+            [
+              204,
+              15,
+              13,
+              21
+            ],
+            [
+              20,
+              425,
+              8,
+              24
+            ],
+            [
+              24,
+              13,
+              88,
+              4
+            ],
+            [
+              69,
+              34,
+              9,
+              86
+            ]
+          ]
+        },
+        "selection_score": 0.6249579141165732
+      },
+      {
+        "sad_weight_factor": 1.5,
+        "validation": {
+          "samples": 1057,
+          "labels": [
+            "neutral",
+            "smile",
+            "surprise",
+            "sad"
+          ],
+          "accuracy": 0.7540208136234626,
+          "macro_f1": 0.7115017154851058,
+          "weighted_f1": 0.7545322708656096,
+          "per_class_recall": {
+            "neutral": 0.7035573122529645,
+            "smile": 0.8805031446540881,
+            "surprise": 0.6821705426356589,
+            "sad": 0.5606060606060606
+          },
+          "per_class_f1": {
+            "neutral": 0.6793893129770993,
+            "smile": 0.8832807570977917,
+            "surprise": 0.7213114754098361,
+            "sad": 0.5620253164556962
+          },
+          "confusion_matrix": [
+            [
+              178,
+              15,
+              11,
+              49
+            ],
+            [
+              18,
+              420,
+              7,
+              32
+            ],
+            [
+              22,
+              14,
+              88,
+              5
+            ],
+            [
+              53,
+              25,
+              9,
+              111
+            ]
+          ]
+        },
+        "selection_score": 0.6662330190213921
+      }
+    ],
+    "selected_sad_weight_factor": 1.5,
+    "rejection_threshold": 0.6,
+    "validation_coverage": 0.912961210974456,
+    "validation_accepted_accuracy": 0.778238341968912,
+    "historical_test": {
+      "samples": 2667,
+      "labels": [
+        "neutral",
+        "smile",
+        "surprise",
+        "sad"
+      ],
+      "accuracy": 0.7705286839145107,
+      "macro_f1": 0.7335636212372392,
+      "weighted_f1": 0.7723937313199961,
+      "per_class_recall": {
+        "neutral": 0.7307692307692307,
+        "smile": 0.8683544303797468,
+        "surprise": 0.6899696048632219,
+        "sad": 0.639412997903564
+      },
+      "per_class_f1": {
+        "neutral": 0.7211678832116788,
+        "smile": 0.8806161745827985,
+        "surprise": 0.7206349206349206,
+        "sad": 0.6118355065195586
+      },
+      "confusion_matrix": [
+        [
+          494,
+          29,
+          35,
+          118
+        ],
+        [
+          72,
+          1029,
+          22,
+          62
+        ],
+        [
+          39,
+          28,
+          227,
+          35
+        ],
+        [
+          89,
+          66,
+          17,
+          305
+        ]
+      ]
+    },
+    "historical_test_coverage": 0.8905136857892764,
+    "historical_test_accepted_accuracy": 0.7907368421052632,
+    "split_limit": "image-hash disjoint, not person-disjoint; historical test previously used in development",
+    "class_score_weights": {
+      "sad": 2.0
+    },
+    "validation_adjusted": {
+      "samples": 1057,
+      "labels": [
+        "neutral",
+        "smile",
+        "surprise",
+        "sad"
+      ],
+      "accuracy": 0.7568590350047304,
+      "macro_f1": 0.716857993709199,
+      "weighted_f1": 0.7577609029912108,
+      "per_class_recall": {
+        "neutral": 0.7035573122529645,
+        "smile": 0.8805031446540881,
+        "surprise": 0.6821705426356589,
+        "sad": 0.5757575757575758
+      },
+      "per_class_f1": {
+        "neutral": 0.6793893129770993,
+        "smile": 0.8832807570977917,
+        "surprise": 0.7333333333333333,
+        "sad": 0.5714285714285714
+      },
+      "confusion_matrix": [
+        [
+          178,
+          15,
+          10,
+          50
+        ],
+        [
+          18,
+          420,
+          7,
+          32
+        ],
+        [
+          22,
+          14,
+          88,
+          5
+        ],
+        [
+          53,
+          25,
+          6,
+          114
+        ]
+      ]
+    },
+    "model_file": "deploy_v3_hrffa_svm.pkl",
+    "min_visible_ratio": 0.059
+  }
+]

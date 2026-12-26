@@ -1,0 +1,138 @@
+{
+  "hrffa": {
+    "model": "deploy_v3_hrffa_svm.pkl",
+    "conditions": {
+      "normal": {
+        "total": 300,
+        "detected": 300,
+        "accepted": 266,
+        "coverage_total": 0.8867,
+        "accuracy_accepted": 0.6992,
+        "accuracy_including_rejection": 0.62,
+        "detection_rate": 1.0,
+        "accuracy_on_detected": 0.6867,
+        "macro_f1_on_detected": 0.6862,
+        "mean_infer_ms": 13.92
+      },
+      "low_light": {
+        "total": 300,
+        "detected": 300,
+        "accepted": 267,
+        "coverage_total": 0.89,
+        "accuracy_accepted": 0.6929,
+        "accuracy_including_rejection": 0.6167,
+        "detection_rate": 1.0,
+        "accuracy_on_detected": 0.68,
+        "macro_f1_on_detected": 0.6802,
+        "mean_infer_ms": 14.93
+      },
+      "bright_light": {
+        "total": 300,
+        "detected": 300,
+        "accepted": 262,
+        "coverage_total": 0.8733,
+        "accuracy_accepted": 0.6985,
+        "accuracy_including_rejection": 0.61,
+        "detection_rate": 1.0,
+        "accuracy_on_detected": 0.6867,
+        "macro_f1_on_detected": 0.6869,
+        "mean_infer_ms": 13.71
+      },
+      "far_distance": {
+        "total": 300,
+        "detected": 300,
+        "accepted": 263,
+        "coverage_total": 0.8767,
+        "accuracy_accepted": 0.6844,
+        "accuracy_including_rejection": 0.6,
+        "detection_rate": 1.0,
+        "accuracy_on_detected": 0.6533,
+        "macro_f1_on_detected": 0.6507,
+        "mean_infer_ms": 13.8
+      },
+      "roll_25deg": {
+        "total": 300,
+        "detected": 300,
+        "accepted": 269,
+        "coverage_total": 0.8967,
+        "accuracy_accepted": 0.7323,
+        "accuracy_including_rejection": 0.6567,
+        "detection_rate": 1.0,
+        "accuracy_on_detected": 0.7067,
+        "macro_f1_on_detected": 0.7114,
+        "mean_infer_ms": 13.81
+      }
+    },
+    "scope": "cropped still-image alignment stress; not full-frame detector or real camera",
+    "rejection_threshold": 0.6,
+    "min_visible_ratio": 0.059
+  },
+  "mediapipe": {
+    "model": "deploy_v3_mp_fused_hgb.pkl",
+    "conditions": {
+      "normal": {
+        "total": 300,
+        "detected": 289,
+        "accepted": 250,
+        "coverage_total": 0.8333,
+        "accuracy_accepted": 0.752,
+        "accuracy_including_rejection": 0.6267,
+        "detection_rate": 0.9633,
+        "accuracy_on_detected": 0.699,
+        "macro_f1_on_detected": 0.702,
+        "mean_infer_ms": 8.05
+      },
+      "low_light": {
+        "total": 300,
+        "detected": 289,
+        "accepted": 249,
+        "coverage_total": 0.83,
+        "accuracy_accepted": 0.743,
+        "accuracy_including_rejection": 0.6167,
+        "detection_rate": 0.9633,
+        "accuracy_on_detected": 0.692,
+        "macro_f1_on_detected": 0.6934,
+        "mean_infer_ms": 8.15
+      },
+      "bright_light": {
+        "total": 300,
+        "detected": 285,
+        "accepted": 240,
+        "coverage_total": 0.8,
+        "accuracy_accepted": 0.75,
+        "accuracy_including_rejection": 0.6,
+        "detection_rate": 0.95,
+        "accuracy_on_detected": 0.6982,
+        "macro_f1_on_detected": 0.7005,
+        "mean_infer_ms": 8.19
+      },
+      "far_distance": {
+        "total": 300,
+        "detected": 288,
+        "accepted": 241,
+        "coverage_total": 0.8033,
+        "accuracy_accepted": 0.6473,
+        "accuracy_including_rejection": 0.52,
+        "detection_rate": 0.96,
+        "accuracy_on_detected": 0.6319,
+        "macro_f1_on_detected": 0.6304,
+        "mean_infer_ms": 8.72
+      },
+      "roll_25deg": {
+        "total": 300,
+        "detected": 288,
+        "accepted": 235,
+        "coverage_total": 0.7833,
+        "accuracy_accepted": 0.7404,
+        "accuracy_including_rejection": 0.58,
+        "detection_rate": 0.96,
+        "accuracy_on_detected": 0.6701,
+        "macro_f1_on_detected": 0.6746,
+        "mean_infer_ms": 8.01
+      }
+    },
+    "scope": "cropped still-image alignment stress; not full-frame detector or real camera",
+    "rejection_threshold": 0.5,
+    "min_visible_ratio": 0.941
+  }
+}

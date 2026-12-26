@@ -1,0 +1,85 @@
+{
+  "backend": "hrffa",
+  "model": "deploy_v3_hrffa_svm.pkl",
+  "source": "simulated still-image sequences, historical RAF test",
+  "episodes": 30,
+  "fps": 15,
+  "threshold": 0.6,
+  "min_visible_ratio": 0.059,
+  "surprise_scale": 0.65,
+  "trend_window_sec": 15,
+  "results": [
+    {
+      "strategy": "Raw (W=1)",
+      "window_size": 1,
+      "ema_alpha": null,
+      "hysteresis": 0.0,
+      "frame_accuracy": 0.61,
+      "coverage": 0.8876,
+      "accepted_accuracy": 0.6873,
+      "intra_segment_flip_rate": 0.2528,
+      "mean_transition_latency_frames": 2.69,
+      "segment_trend_accuracy": 0.7556
+    },
+    {
+      "strategy": "MA (W=5)",
+      "window_size": 5,
+      "ema_alpha": null,
+      "hysteresis": 0.0,
+      "frame_accuracy": 0.6205,
+      "coverage": 0.8876,
+      "accepted_accuracy": 0.6991,
+      "intra_segment_flip_rate": 0.1532,
+      "mean_transition_latency_frames": 6.36,
+      "segment_trend_accuracy": 0.75
+    },
+    {
+      "strategy": "MA (W=7+Hyst)",
+      "window_size": 7,
+      "ema_alpha": null,
+      "hysteresis": 0.12,
+      "frame_accuracy": 0.6081,
+      "coverage": 0.8876,
+      "accepted_accuracy": 0.6851,
+      "intra_segment_flip_rate": 0.1302,
+      "mean_transition_latency_frames": 9.67,
+      "segment_trend_accuracy": 0.7333
+    },
+    {
+      "strategy": "MA (W=11+Hyst)",
+      "window_size": 11,
+      "ema_alpha": null,
+      "hysteresis": 0.14,
+      "frame_accuracy": 0.6054,
+      "coverage": 0.8876,
+      "accepted_accuracy": 0.6821,
+      "intra_segment_flip_rate": 0.1213,
+      "mean_transition_latency_frames": 13.06,
+      "segment_trend_accuracy": 0.7556
+    },
+    {
+      "strategy": "EMA (0.25+Hyst)",
+      "window_size": 7,
+      "ema_alpha": 0.25,
+      "hysteresis": 0.06,
+      "frame_accuracy": 0.6244,
+      "coverage": 0.8876,
+      "accepted_accuracy": 0.7035,
+      "intra_segment_flip_rate": 0.143,
+      "mean_transition_latency_frames": 7.29,
+      "segment_trend_accuracy": 0.7556
+    },
+    {
+      "strategy": "EMA (0.18+3f)",
+      "window_size": 9,
+      "ema_alpha": 0.18,
+      "hysteresis": 0.12,
+      "frame_accuracy": 0.6129,
+      "coverage": 0.8876,
+      "accepted_accuracy": 0.6905,
+      "intra_segment_flip_rate": 0.1217,
+      "mean_transition_latency_frames": 12.23,
+      "segment_trend_accuracy": 0.7444
+    }
+  ]
+}

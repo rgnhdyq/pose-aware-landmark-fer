@@ -1,0 +1,27 @@
+﻿对照组,模型版本,后端,方法,测试集,测试样本数,正确数,准确率(%),宏平均F1(%),自然样本数,自然召回率(%),关注类别,该类样本数,该类命中数,该类召回率(%),自然误报为该类数,数据说明,结果文件,JSON路径
+A 五类嘟嘴,v8,MediaPipe,仅图像 CNN,三库筛选,1995,1721,86.27,70.85,617,83.14,嘟嘴,39,16,41.03,15,筛选标签，非独立人工真值,deploy_v8_fusion_pout.json,/test/cnn
+A 五类嘟嘴,v8,MediaPipe,仅关键点分支,三库筛选,1995,1816,91.03,78.45,617,86.06,嘟嘴,39,19,48.72,16,筛选标签，非独立人工真值,deploy_v8_fusion_pout.json,/test/landmarks
+A 五类嘟嘴,v8,MediaPipe,SVM（RBF）,三库筛选,1995,1725,86.47,72.86,617,76.66,嘟嘴,39,28,71.79,68,筛选标签，非独立人工真值,deploy_v8_fusion_pout.json,/test/svm_rbf
+A 五类嘟嘴,v8,MediaPipe,MLP,三库筛选,1995,1838,92.13,73.09,617,92.87,嘟嘴,39,6,15.38,6,筛选标签，非独立人工真值,deploy_v8_fusion_pout.json,/test/mlp
+A 五类嘟嘴,v8,MediaPipe,原版融合,三库筛选,1995,1873,93.88,82.39,617,90.60,嘟嘴,39,19,48.72,14,筛选标签，非独立人工真值,deploy_v8_fusion_pout.json,/test/fusion
+A 五类嘟嘴,v8,MediaPipe,仅动作与坐标（公开）,三库筛选,1995,1850,92.73,81.48,617,90.60,嘟嘴,39,24,61.54,19,同组 1995 张，筛选标签；公开和含标记指训练输入,v8_pout_metrics.json,/public_test/public_motion
+A 五类嘟嘴,v8,MediaPipe,仅动作与坐标（含标记）,三库筛选,1995,1851,92.78,81.68,617,90.44,嘟嘴,39,25,64.10,21,同组 1995 张，筛选标签；公开和含标记指训练输入,v8_pout_metrics.json,/public_test/motion
+A 五类嘟嘴,v8,MediaPipe,增强融合（公开）,三库筛选,1995,1881,94.29,84.29,617,91.41,嘟嘴,39,21,53.85,9,同组 1995 张，筛选标签；公开和含标记指训练输入,v8_pout_metrics.json,/public_test/public_enhanced
+A 五类嘟嘴,v8,MediaPipe,增强融合（含标记，定稿）,三库筛选,1995,1882,94.34,84.70,617,91.41,嘟嘴,39,22,56.41,9,同组 1995 张，筛选标签；公开和含标记指训练输入,v8_pout_metrics.json,/public_test/enhanced
+B 七类,v4,MediaPipe,HGB,RAF-DB,2964,2063,69.60,58.58,636,69.18,难过,459,262,57.08,99,历史图像划分，开发中已参考,deploy_v5_mediapipe.json,/test/raf/v4
+B 七类,v5,MediaPipe,集成模型,RAF-DB,2964,2087,70.41,60.12,636,70.91,难过,459,286,62.31,106,历史图像划分，开发中已参考,deploy_v5_mediapipe.json,/test/raf/v5
+B 七类,v6,MediaPipe,增加动作特征复核,RAF-DB,2964,2091,70.55,60.20,636,71.23,难过,459,286,62.31,104,历史图像划分，开发中已参考,deploy_v6_mediapipe_seven.json,/test/raf/v6
+B 七类,v7,MediaPipe,调整复核条件,RAF-DB,2964,2091,70.55,60.20,636,71.23,难过,459,286,62.31,104,历史图像划分，开发中已参考,deploy_v7_mediapipe_seven.json,/test/raf/v7
+C 七类,v4,MediaPipe,HGB,CK+,174,100,57.47,45.70,0,,难过,15,7,46.67,,按人划分，共20人，六类有真值，无自然,deploy_v5_mediapipe.json,/test/ck/v4
+C 七类,v5,MediaPipe,集成模型,CK+,174,134,77.01,71.58,0,,难过,15,6,40.00,,按人划分，共20人，六类有真值，无自然,deploy_v5_mediapipe.json,/test/ck/v5
+C 七类,v6,MediaPipe,增加动作特征复核,CK+,174,134,77.01,71.58,0,,难过,15,6,40.00,,按人划分，共20人，六类有真值，无自然,deploy_v6_mediapipe_seven.json,/test/ck/v6
+C 七类,v7,MediaPipe,调整复核条件,CK+,174,134,77.01,71.58,0,,难过,15,6,40.00,,按人划分，共20人，六类有真值，无自然,deploy_v7_mediapipe_seven.json,/test/ck/v7
+D 七类,v4,MediaPipe,HGB,V_Expression,224,97,43.30,31.46,32,90.62,难过,32,7,21.88,0,按人划分，共32人，漏检计错,deploy_v5_mediapipe.json,/test/vexpr/v4
+D 七类,v5,MediaPipe,集成模型,V_Expression,224,186,83.04,83.35,32,87.50,难过,32,27,84.38,0,按人划分，共32人，漏检计错,deploy_v5_mediapipe.json,/test/vexpr/v5
+D 七类,v6,MediaPipe,增加动作特征复核,V_Expression,224,185,82.59,82.93,32,87.50,难过,32,26,81.25,0,按人划分，共32人，漏检计错,deploy_v6_mediapipe_seven.json,/test/vexpr/v6
+D 七类,v7,MediaPipe,调整复核条件,V_Expression,224,185,82.59,82.93,32,87.50,难过,32,26,81.25,0,按人划分，共32人，漏检计错,deploy_v7_mediapipe_seven.json,/test/vexpr/v7
+E 四类 MediaPipe,v3,MediaPipe,HGB,RAF-DB,2586,1970,76.18,73.48,636,66.82,难过,459,320,69.72,144,历史四类，各后端样本数不同，含全部测试样本,deploy_v3_summary.json,/0/historical_test
+E 四类 HRFFA,v3,HRFFA,SVM,RAF-DB,2667,2055,77.05,73.36,676,73.08,难过,477,305,63.94,118,历史四类，各后端样本数不同，含全部测试样本,deploy_v3_summary.json,/1/historical_test
+F 七类 HRFFA,v4,HRFFA,SVM,RAF-DB,3063,2141,69.90,57.15,676,73.52,难过,477,247,51.78,87,历史图像划分，与 MediaPipe 样本数不同,deploy_v5_hrffa.json,/test/raf/v4
+F 七类 HRFFA,v5,HRFFA,集成模型,RAF-DB,3063,2181,71.20,59.31,676,75.15,难过,477,276,57.86,93,历史图像划分，与 MediaPipe 样本数不同,deploy_v5_hrffa.json,/test/raf/v5
+G 五类撇嘴,v8,MediaPipe,旧版融合,三库筛选,1998,1853,92.74,80.74,606,89.44,撇嘴,50,26,52.00,29,第五类为嘴角下压，不能与嘟嘴版直接比较,deploy_v8_fusion_five.json,/test/fusion

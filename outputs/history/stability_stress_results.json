@@ -1,0 +1,92 @@
+{
+  "hrffa": {
+    "model": "raf_hrffa_svm.pkl",
+    "conditions": {
+      "normal": {
+        "total": 300,
+        "detected": 300,
+        "detection_rate": 1.0,
+        "accuracy_on_detected": 0.7033,
+        "macro_f1_on_detected": 0.7014,
+        "mean_infer_ms": 12.5
+      },
+      "low_light": {
+        "total": 300,
+        "detected": 300,
+        "detection_rate": 1.0,
+        "accuracy_on_detected": 0.7033,
+        "macro_f1_on_detected": 0.7014,
+        "mean_infer_ms": 12.53
+      },
+      "bright_light": {
+        "total": 300,
+        "detected": 300,
+        "detection_rate": 1.0,
+        "accuracy_on_detected": 0.7033,
+        "macro_f1_on_detected": 0.7012,
+        "mean_infer_ms": 12.38
+      },
+      "far_distance": {
+        "total": 300,
+        "detected": 300,
+        "detection_rate": 1.0,
+        "accuracy_on_detected": 0.6933,
+        "macro_f1_on_detected": 0.6858,
+        "mean_infer_ms": 12.43
+      },
+      "roll_25deg": {
+        "total": 300,
+        "detected": 300,
+        "detection_rate": 1.0,
+        "accuracy_on_detected": 0.7333,
+        "macro_f1_on_detected": 0.7355,
+        "mean_infer_ms": 12.35
+      }
+    }
+  },
+  "mediapipe": {
+    "model": "raf_mp_fused_hgb.pkl",
+    "conditions": {
+      "normal": {
+        "total": 300,
+        "detected": 292,
+        "detection_rate": 0.9733,
+        "accuracy_on_detected": 0.7226,
+        "macro_f1_on_detected": 0.7234,
+        "mean_infer_ms": 6.32
+      },
+      "low_light": {
+        "total": 300,
+        "detected": 292,
+        "detection_rate": 0.9733,
+        "accuracy_on_detected": 0.7123,
+        "macro_f1_on_detected": 0.7121,
+        "mean_infer_ms": 6.39
+      },
+      "bright_light": {
+        "total": 300,
+        "detected": 290,
+        "detection_rate": 0.9667,
+        "accuracy_on_detected": 0.7034,
+        "macro_f1_on_detected": 0.7048,
+        "mean_infer_ms": 6.33
+      },
+      "far_distance": {
+        "total": 300,
+        "detected": 291,
+        "detection_rate": 0.97,
+        "accuracy_on_detected": 0.6529,
+        "macro_f1_on_detected": 0.6501,
+        "mean_infer_ms": 6.4
+      },
+      "roll_25deg": {
+        "total": 300,
+        "detected": 292,
+        "detection_rate": 0.9733,
+        "accuracy_on_detected": 0.6918,
+        "macro_f1_on_detected": 0.6925,
+        "mean_infer_ms": 6.43
+      }
+    }
+  }
+}

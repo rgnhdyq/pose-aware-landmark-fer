@@ -1,0 +1,2480 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light" />
+  <title>面向复杂头部姿态的人脸关键点与时序表情识别系统</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg-page: #f1f5fb;
+      --bg-card: #ffffff;
+      --bg-sub: #f6f9fd;
+      --bg-pill: #f2f6fc;
+      --bg-preview: #edf2f9;
+      --bg-track: #e8eef6;
+      --border: #dce5f0;
+      --border-strong: #c8d5e6;
+      --text-primary: #182943;
+      --text-secondary: #455b77;
+      --text-muted: #586c84;
+      --blue: #245bd7;
+      --accent: #1756b9;
+      --accent-soft: #eaf2ff;
+      --accent-border: #bbd4fc;
+      --primary-fill: linear-gradient(115deg, #245ad7, #1169c3);
+      --neutral: #465979;
+      --emerald: #057353;
+      --amber: #995600;
+      --rose: #bc3154;
+      --red: #be303a;
+      --green-soft: #e5f7ef;
+      --amber-soft: #fff4dc;
+      --red-soft: #fff0f1;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --font-sans: "Microsoft YaHei UI", "PingFang SC", "Segoe UI", system-ui, -apple-system, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+    ::selection { background: #cde1ff; color: var(--text-primary); }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg-page);
+      color: var(--text-primary);
+      min-height: 100vh;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    /* Top Header */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 20px;
+      background: rgba(255, 255, 255, .96);
+      box-shadow: 0 2px 8px rgba(35, 64, 112, .04);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #2872dc, #394bca);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 14px;
+      color: #fff;
+      box-shadow: 0 3px 8px rgba(36, 91, 215, .16);
+    }
+
+    .brand-text h1 {
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0.2px;
+      color: var(--text-primary);
+    }
+
+    .brand-text p {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 1px;
+    }
+
+    .top-metrics {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--bg-pill);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .pill strong { color: var(--text-primary); font-weight: 600; }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 0 3px #d8f4e8;
+    }
+    .dot.warn { background: var(--amber); box-shadow: 0 0 0 3px #ffe9c0; }
+    .dot.err { background: var(--red); box-shadow: 0 0 0 3px #ffe0e3; }
+
+    .btn-exit {
+      background: var(--red-soft);
+      color: var(--red);
+      border: 1px solid #f4c5cb;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn-exit:hover { background: #ffe1e5; border-color: #ea909c; }
+
+    /* Main Grid */
+    .workspace {
+      max-width: 1460px;
+      margin: 0 auto;
+      padding: 12px 18px 14px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(375px, 1fr);
+      gap: 14px;
+      align-items: start;
+    }
+
+    @media (max-width: 1060px) {
+      .workspace { grid-template-columns: 1fr; }
+    }
+
+    .col-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 13px 16px;
+      box-shadow: 0 4px 14px rgba(28, 55, 95, .05), 0 1px 2px rgba(28, 55, 95, .035);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      gap: 10px;
+    }
+
+    .card-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .card-title::before {
+      content: "";
+      width: 4px;
+      height: 14px;
+      border-radius: 2px;
+      background: var(--accent);
+    }
+
+    /* Video Card */
+    .video-card {
+      padding: 12px;
+    }
+
+    .video-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      max-height: 395px;
+      background: var(--bg-preview);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .video-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    #previewHint { color: var(--text-secondary); font-size: 13px; }
+    .image-tools { margin-top: 8px; font-size: 12px; color: var(--text-secondary); }
+    #imageInfo { display: flex; align-items: center; gap: 8px; padding: 7px 10px; margin-top: 8px;
+      background: var(--bg-sub); border: 1px solid var(--border); border-radius: 8px; }
+    #imageName { color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    #imageSize, #imageStatus { flex-shrink: 0; }
+    #imageStatus { margin-left: auto; color: var(--accent); }
+    #imageDropHint { line-height: 1.6; }
+    #imageDropHint kbd { color: var(--text-primary); font-family: inherit; }
+    #imageOverlay {
+      position: absolute; inset: 0; display: grid; place-items: center; z-index: 3;
+      background: rgba(239, 246, 255, .96); color: var(--accent); pointer-events: none;
+      border: 2px dashed var(--accent); border-radius: var(--radius-md);
+    }
+    body.is-image [data-motion], body:not(.is-image) [data-still] { display: none !important; }
+    body.is-image .video-stage { max-height: min(62vh, 620px); }
+    body.is-image .video-overlay-top { flex-wrap: wrap; gap: 4px; }
+    @media (max-width: 600px) {
+      .topbar { flex-direction: column; align-items: flex-start; gap: 8px; position: static; padding: 10px 12px; }
+      .brand-text h1 { font-size: 14px; }
+      .brand-text p { display: none; }
+      .brand-icon { flex-shrink: 0; }
+      .top-metrics { gap: 5px; }
+      .pill, .btn-exit { font-size: 11px; padding: 4px 7px; }
+      .workspace { padding: 10px; }
+      #imageInfo { display: grid; grid-template-columns: 1fr auto; gap: 3px 8px; }
+      #imageName { grid-column: 1/-1; }
+      .video-card .toolbar { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .toolbar .btn-group { display: contents; }
+      .toolbar .btn { padding: 7px 6px; justify-content: center; }
+      #btnSnapshot:has(+ #btnLog[hidden]) { grid-column: 1 / -1; }
+      .mark-actions:has(button:nth-child(5):last-child) { grid-template-columns: repeat(3,minmax(0,1fr)); }
+      body.is-image .video-stage { min-height: 240px; }
+      .video-overlay-top { flex-wrap: wrap; gap: 5px; }
+      .video-overlay-top .v-badge { font-size: 11px; padding: 3px 7px; }
+    }
+
+    .video-overlay-top {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      right: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+    }
+
+    .v-badge {
+      background: rgba(255, 255, 255, .94);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(58, 83, 124, .16);
+      box-shadow: 0 2px 6px rgba(18, 45, 83, .09);
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-size: 12px;
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .vis-legend {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 11.5px;
+      color: var(--text-secondary);
+    }
+    .vis-dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      margin-right: 4px;
+    }
+
+    .video-controls {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 12px;
+      margin-top: 8px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--bg-sub);
+    }
+    #btnPause svg { display: none; }
+    #videoControls #btnPause {
+      min-width: 74px;
+      justify-content: center;
+      padding: 6px 10px;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+    }
+    #videoControls #btnPause:hover { background: #dceaff; }
+    #videoControls #btnPause svg { display: block; width: 14px; height: 14px; fill: currentColor; }
+    #videoTime { min-width: 100px; text-align: right; font-size: 12px; color: var(--text-secondary); }
+    #videoCurrent { color: var(--text-primary); }
+    #videoPosition { display: block; font-size: 11px; color: var(--accent); }
+    #videoSeek {
+      --played: 0%;
+      --track: linear-gradient(to right, var(--blue), var(--accent) var(--played), #d2ddeb var(--played));
+      width: 100%;
+      min-width: 0;
+      height: 28px;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+      touch-action: pan-y;
+    }
+    #videoSeek::-webkit-slider-runnable-track { height: 5px; border-radius: 5px; background: var(--track); }
+    #videoSeek::-moz-range-track { height: 5px; border-radius: 5px; background: var(--track); }
+    #videoSeek::-webkit-slider-thumb {
+      appearance: none;
+      width: 13px;
+      height: 13px;
+      margin-top: -4px;
+      border-radius: 50%;
+      background: var(--bg-card);
+      border: 2px solid var(--accent);
+    }
+    #videoSeek::-moz-range-thumb {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--bg-card);
+      border: 2px solid var(--accent);
+    }
+    #videoSeek:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 5px; }
+    #videoSeek:disabled { opacity: .6; cursor: not-allowed; }
+    @media (max-width: 480px) {
+      .video-controls { grid-template-columns: auto 1fr; gap: 2px 8px; }
+      #videoSeek { grid-area: 2 / 1 / 3 / -1; }
+    }
+
+    /* Action Toolbar */
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+    @media (min-width: 601px) {
+      .toolbar .btn { padding-inline: 12px; }
+    }
+
+    .btn-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-sub);
+      color: var(--text-primary);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+    .btn:where(:enabled:hover) { background: var(--accent-soft); border-color: #9dbef5; }
+    .btn:disabled, .seg-control button:disabled { cursor: not-allowed; opacity: .55; }
+    .btn:active { transform: translateY(1px); }
+
+    .btn-primary {
+      background: var(--primary-fill);
+      border-color: transparent;
+      color: #fff;
+    }
+    .btn-primary:enabled:hover { filter: brightness(.94); }
+
+    .btn-teal {
+      background: var(--green-soft);
+      border-color: #a5decd;
+      color: var(--emerald);
+    }
+    .btn-teal:enabled:hover { background: #d4f3e7; border-color: #72c4aa; }
+    #btnCleanView[aria-pressed="true"] {
+      color: var(--accent);
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+    }
+
+    .btn-rec {
+      background: var(--amber-soft);
+      border-color: #efd09c;
+      color: var(--amber);
+    }
+    .btn-rec:enabled:hover { background: #ffebc4; border-color: #eaba6c; }
+    .btn-rec.active:hover { background: #ffe1e5; border-color: #ea909c; }
+    .btn-rec.active {
+      background: var(--red-soft);
+      border-color: #efacb5;
+      color: var(--red);
+    }
+
+    /* 当前画面的人工标记 */
+    .mark-panel {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-size: 12px;
+    }
+    .mark-panel summary { cursor: pointer; color: var(--accent); font-size: 13px; font-weight: 600; }
+    .mark-panel summary span { margin-left: 10px; color: var(--text-secondary); font-size: 12px; font-weight: 400; }
+    .mark-actions {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(71px, 1fr));
+      gap: 6px;
+      margin: 8px 0 6px;
+    }
+    .mark-actions button { padding: 7px 4px; justify-content: center; }
+    .mark-actions button:enabled:hover { border-color: var(--mark-color); }
+    .mark-actions kbd {
+      font: 600 12px var(--font-sans);
+      border-radius: 4px;
+      color: var(--mark-color);
+      background: var(--bg-card);
+      padding: 1px 5px;
+    }
+    .mark-feedback { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-top: 5px; }
+    #markResult { color: var(--emerald); }
+    #markResult.warn { color: var(--amber); }
+    #markPath { flex: 1 1 200px; min-width: 0; white-space: nowrap; text-overflow: ellipsis; overflow: hidden; }
+    #copyMarkPath { padding: 3px 8px; color: var(--accent); font-size: 11.5px; }
+    .stability-control { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
+    #stabilityStatus { font-size: 12px; color: var(--accent); }
+    #stabilityHint { margin-top: 4px; color: var(--text-secondary); font-size: 11.5px; }
+
+    /* Temporal Waveform Card */
+    .wave-header-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .trend-pill {
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+    }
+
+    .mini-seg {
+      display: inline-flex;
+      background: var(--bg-sub);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .mini-seg button {
+      font-family: inherit;
+      font-size: 11.5px;
+      padding: 3px 9px;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .mini-seg button.active {
+      background: var(--blue);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .wave-legend {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+    .wave-legend span { display: inline-flex; align-items: center; gap: 5px; }
+    .swatch { width: 10px; height: 3px; border-radius: 2px; display: inline-block; }
+
+    .wave-wrap {
+      width: 100%;
+      height: 110px;
+      background: #fbfcff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      position: relative;
+    }
+    #waveCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .trend-footer {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 14px;
+      margin-top: 12px;
+      align-items: center;
+    }
+    .trend-footer:has(.valence-box[hidden]) { grid-template-columns: 1fr; }
+
+    .ratio-chips {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .ratio-chip {
+      background: var(--bg-sub);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 4px 9px;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+    .ratio-chip strong { color: var(--text-primary); margin-left: 3px; }
+
+    .valence-box {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .valence-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+    .valence-track {
+      height: 10px;
+      border-radius: 999px;
+      background: var(--bg-track);
+      border: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+    .valence-mid {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: #91a5bf;
+    }
+    .valence-fill {
+      position: absolute;
+      top: 1px;
+      bottom: 1px;
+      border-radius: 999px;
+      transition: left 0.15s ease, width 0.15s ease, background 0.15s ease;
+    }
+
+    .disclaimer {
+      margin-top: 10px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      border-top: 1px dashed var(--border);
+      padding-top: 8px;
+    }
+
+    .face-list {display:grid; grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:0 0 7px}
+    .face-cell {font-family:inherit;font-size:12px;display:flex;justify-content:space-between;align-items:center;gap:5px;
+      border:1px solid var(--border-strong);border-radius:8px;background:var(--bg-sub);color:var(--text-primary);padding:7px 9px;cursor:pointer}
+    .face-cell.active {border-color:#86adf5;background:var(--accent-soft)}
+    .face-cell:hover {border-color:var(--accent)}
+    .face-empty,.face-hint {font-size:11.5px;color:var(--text-muted)}
+    .face-hint {margin-bottom:10px}
+    #waveTrack,#faceCount {color:var(--accent);font-size:12px;font-weight:500}
+    [hidden] {display:none !important;}
+    /* Hero Expression Card */
+    .expr-hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(112deg, #eff5ff, #f7faff);
+      border: 1px solid #d7e5fa;
+      margin-bottom: 11px;
+    }
+
+    .expr-main-label {
+      font-size: 27px;
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: 0.5px;
+    }
+    .expr-sub-en {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 3px;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+    }
+
+    .expr-hero-right {
+      text-align: right;
+    }
+    .expr-conf {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .expr-hold {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    /* Probability Bars */
+    .prob-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .prob-item {
+      display: grid;
+      grid-template-columns: 92px 1fr 48px;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+    }
+    .prob-label {
+      color: var(--text-primary);
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .prob-dot { width: 8px; height: 8px; border-radius: 50%; }
+    .prob-track {
+      height: 10px;
+      border-radius: 999px;
+      background: var(--bg-track);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .prob-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      transition: width 0.12s linear;
+    }
+    .prob-pct {
+      text-align: right;
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .score-detail, .personal-cal {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 9px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+    .score-pair { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+    .score-pair strong { margin-left: 5px; color: var(--text-primary); }
+    /* 展开校准时，预留一行诊断提示，避免识别结果变化时按钮上下移动。 */
+    .score-detail:has(+ .personal-cal[open]:not([hidden])) { min-height: 47px; }
+    #scoreReason, #rawModeHint { margin-top: 3px; color: var(--amber); }
+    #currentMatch { color: var(--emerald); }
+    .personal-cal summary { cursor: pointer; font-weight: 600; color: var(--accent); }
+    #savedExpressions { margin-left: 7px; font-weight: 400; color: var(--text-secondary); }
+    .personal-cal p { margin-top: 6px; line-height: 1.55; }
+    .cal-controls { display: flex; gap: 8px; margin-top: 7px; }
+    .cal-controls select { flex: 1; min-width: 0; }
+    .cal-controls .btn { justify-content: center; }
+    #expressionHint { color: var(--text-primary); }
+
+    /* Head Pose Card */
+    .pose-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .pose-row {
+      display: grid;
+      grid-template-columns: 76px 1fr 56px;
+      align-items: center;
+      gap: 10px;
+      font-size: 12.5px;
+    }
+    .pose-name { color: var(--text-secondary); }
+    .pose-track {
+      height: 8px;
+      border-radius: 999px;
+      background: var(--bg-track);
+      border: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+    .pose-mid {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: #91a5bf;
+    }
+    .pose-bar {
+      position: absolute;
+      top: 1px;
+      bottom: 1px;
+      border-radius: 999px;
+      background: var(--accent);
+      transition: left 0.1s linear, width 0.1s linear;
+    }
+    .pose-val { text-align: right; font-weight: 600; color: var(--text-primary); }
+
+    .pose-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+    }
+
+    .badge-status {
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    /* Controls Card */
+    .ctrl-block {
+      margin-bottom: 12px;
+    }
+    .ctrl-block:last-child { margin-bottom: 0; }
+    .ctrl-label {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .seg-control {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--bg-sub);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 4px;
+    }
+    .seg-control button {
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 7px 10px;
+      border: none;
+      border-radius: 7px;
+      background: transparent;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .seg-control button:hover { color: var(--text-primary); }
+    #fusionSeg { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    #fusionSeg.four-modes { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    @media (max-width: 460px) {
+      #fusionSeg.four-modes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    #fusionSeg button { padding: 8px 4px; }
+    #fusionHint { margin-top: 7px; color: var(--text-secondary); font-size: 12px; }
+    #poutCompareTip { margin-top: 4px; color: var(--accent); font-size: 12px; }
+    .seg-control button.active {
+      background: var(--primary-fill);
+      color: #fff;
+      font-weight: 600;
+      box-shadow: 0 2px 5px rgba(37, 99, 235, .16);
+    }
+
+    .select-box {
+      width: 100%;
+      font-family: inherit;
+      font-size: 13px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--bg-sub);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+      outline: none;
+      cursor: pointer;
+    }
+    .select-box:focus { border-color: var(--accent); }
+
+    .toggle-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 16px;
+      align-items: center;
+      padding-top: 2px;
+    }
+    .toggle-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12.5px;
+      color: var(--text-primary);
+      cursor: pointer;
+      user-select: none;
+    }
+    .toggle-item input {
+      accent-color: var(--accent);
+      width: 15px;
+      height: 15px;
+      cursor: pointer;
+    }
+
+    .weight-note {
+      overflow-wrap: anywhere;
+      margin-top: 10px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      background: var(--bg-sub);
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    /* Debug Drawer */
+    .debug-drawer {
+      max-width: 1460px;
+      margin: 0 auto 18px;
+      padding: 0 20px;
+      display: none;
+    }
+    .debug-drawer.open { display: block; }
+    .debug-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+    }
+    .debug-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 12px;
+      color: var(--text-secondary);
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .debug-pre {
+      font-family: Consolas, "Cascadia Mono", monospace;
+      font-size: 11.5px;
+      line-height: 1.5;
+      color: var(--text-secondary);
+      max-height: 185px;
+      overflow-y: auto;
+      white-space: pre;
+    }
+
+    /* Toast */
+    #toast {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      background: var(--bg-card);
+      border: 1px solid var(--accent-border);
+      color: var(--text-primary);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      box-shadow: 0 8px 26px rgba(26, 56, 95, .16);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 100;
+    }
+    #toast.show { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon">FER</div>
+      <div class="brand-text">
+        <h1>面向复杂头部姿态的人脸关键点与时序表情识别系统</h1>
+        <p data-legacy hidden>《智能科学新技术》实验五 · 双后端 iBUG-68 关键点对齐 · 多人独立时序表观趋势分析</p>
+        <p data-v8 hidden>《智能科学新技术》实验五 · 五类表情识别 · 支持图片、视频和摄像头输入</p>
+      </div>
+    </div>
+    <div class="top-metrics">
+      <div class="pill"><span id="statusDot" class="dot"></span><strong id="statusText">初始化中...</strong></div>
+      <div class="pill tabular" data-motion>帧率 <strong id="fpsText">0.0 FPS</strong></div>
+      <div class="pill tabular">推理 <strong id="inferText">0.0 ms</strong></div>
+      <button class="btn" style="padding:5px 11px;font-size:12px;border-radius:999px" onclick="toggleDebugDrawer()">调试日志</button>
+      <button class="btn-exit" onclick="shutdownApp()">退出系统</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- 左栏：实时视频 + 宽幅时序动态曲线 -->
+    <section class="col-stack">
+      <div class="card video-card">
+        <div class="video-stage">
+          <img id="videoStream" src="/video_feed" alt="实时视频流" />
+          <span id="previewHint" hidden>等待同步画面…</span>
+          <div id="imageOverlay" hidden role="status">松开以识别图片</div>
+          <div class="video-overlay-top" id="previewBadges">
+            <div class="v-badge">
+              <strong id="overlayBackend">加载中…</strong>
+            </div>
+            <div class="v-badge vis-legend">
+              <span><i class="vis-dot" style="background:#119761"></i>可见</span>
+              <span><i class="vis-dot" style="background:#d98009"></i>遮蔽</span>
+              <span><i class="vis-dot" style="background:#dc3749"></i>出界</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="video-controls" id="videoControls" aria-label="本地视频播放控制" role="group" hidden>
+          <input id="videoSeek" type="range" min="0" max="0" step="1" value="0" disabled
+                 aria-label="视频进度" title="拖动或点击定位，方向键逐帧移动" />
+          <div id="videoTime" class="tabular">
+            <span id="videoCurrent">00:00</span> / <span id="videoDuration">--:--</span>
+            <span id="videoPosition">读取进度中</span>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <div class="btn-group">
+            <button class="btn btn-primary" id="btnCamera" onclick="changeSource('/api/source', {source: 0})">摄像头输入</button>
+            <button class="btn" id="btnOpenVideo" onclick="pickVideo()">打开本地视频</button>
+            <button class="btn" id="btnOpenImage" onclick="document.getElementById('imageInput').click()">打开图片</button>
+            <input id="imageInput" type="file" hidden accept=".jpg,.jpeg,.png,.webp,.bmp,.avif,image/jpeg,image/png,image/webp,image/bmp,image/avif" />
+            <button class="btn" id="btnPause" onclick="togglePause()">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path id="playIcon" /></svg>
+              <span id="playText">暂停画面</span>
+            </button>
+            <button class="btn" id="btnCalNeutral" data-legacy hidden data-motion onclick="calibrateNeutral()" disabled title="正对摄像头，自然闭嘴放松约 3 秒后点击。重新校准会清除该人脸已记住的表情。">校准自然脸型</button>
+            <button class="btn" data-motion onclick="resetTimeline()">重置所选曲线</button>
+          </div>
+          <div class="btn-group">
+            <button class="btn" id="btnCleanView" onclick="toggleCleanView()" aria-pressed="false" disabled
+                    title="隐藏关键点、人脸框和预测文字">隐藏标注</button>
+            <button class="btn btn-teal" id="btnSnapshot" onclick="saveSnapshot()">保存截图</button>
+            <button class="btn btn-rec" id="btnLog" onclick="toggleLogging()">开始录制日志</button>
+          </div>
+        </div>
+
+        <div class="image-tools">
+          <div id="imageInfo" class="tabular" role="status" hidden>
+            <span id="imageName"></span><span id="imageSize"></span><strong id="imageStatus"></strong>
+          </div>
+          <div id="imageDropHint">可拖入图片或按 <kbd>Ctrl+V</kbd> 粘贴图片 · JPG、PNG、WebP、BMP、AVIF · 最大 20 MiB、3200 万像素</div>
+        </div>
+
+        <details class="mark-panel" id="markPanel">
+          <summary>标记当前表情<span id="markTarget">等待人脸</span><span id="markCount" class="tabular">本次已记 0 条</span></summary>
+          <div id="markActions" class="mark-actions" role="group" aria-label="标记所选人脸的实际表情"></div>
+          <p><span data-motion>同步预览约每秒 8 帧。</span>点击实际表情或按 <span id="markKeys"></span><span data-motion>，可暂停后再标记</span><span data-still> 标记所选人脸</span>。</p>
+          <p data-v8 hidden>皱眉时双眉向中间收紧。嘟嘴包括双唇向前撅起或下唇向前顶。请选择画面中最明显的动作。</p>
+          <p>仅在本地记录所选人的标签、特征和分数，不保存照片，不更新模型，也不改变识别结果。</p>
+          <div class="mark-feedback">
+            <span id="markResult" role="status"></span>
+            <span id="markPath"></span>
+            <button class="btn" id="copyMarkPath" onclick="copyAnnotationPath()" disabled>复制完整路径</button>
+          </div>
+        </details>
+      </div>
+
+      <!-- 宽幅时序波形与长时趋势卡片 -->
+      <div class="card" data-motion>
+        <div class="card-header">
+          <div class="card-title">长时序表情动态 <span id="waveTrack">· 未选择人脸</span></div>
+          <div class="wave-header-right">
+            <span id="trendPill" class="trend-pill">建立时序基线中...</span>
+            <div class="mini-seg" id="trendSecSeg">
+              <button data-sec="10" onclick="setTrendSec(10)">10秒</button>
+              <button data-sec="15" class="active" onclick="setTrendSec(15)">15秒</button>
+              <button data-sec="30" onclick="setTrendSec(30)">30秒</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="wave-legend">
+          <span class="tabular" id="obsSpan" style="margin-left:auto;color:var(--text-muted)">已观测 0.0s / 15s</span>
+        </div>
+
+        <div class="wave-wrap">
+          <canvas id="waveCanvas"></canvas>
+        </div>
+
+        <div class="trend-footer">
+          <div class="ratio-chips tabular">
+            <span class="ratio-chip">切换<strong id="rSwitch">0次/分</strong></span>
+          </div>
+          <div class="valence-box" data-legacy hidden>
+            <div class="valence-head">
+              <span>表观效价（低落 ← 0 → 积极）</span>
+              <strong id="valenceText" class="tabular" style="color:var(--text-primary)">+0.00</strong>
+            </div>
+            <div class="valence-track">
+              <div class="valence-mid"></div>
+              <div id="valenceFill" class="valence-fill" style="left:50%;width:0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="disclaimer" data-legacy hidden>
+          * 伦理与边界说明：长时序趋势仅统计窗口内可见面部形态占比与表观效价变化作为趋势参考，不用于推断真实心理状态或医学诊断。
+        </div>
+        <div class="disclaimer" data-v8 hidden>曲线显示所选人脸的五类动作分数。占比与切换次数仅描述观察窗口内的面部动作，不能据此推断心理状态。</div>
+      </div>
+    </section>
+
+    <!-- 右栏：当前表情 + 头部姿态 + 系统参数控制 -->
+    <aside class="col-stack">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title"><span data-motion>实时表情识别</span><span data-still>图片识别 · 单帧分数</span> <span id="faceCount">0 人</span></div>
+        </div>
+
+        <div id="faceList" class="face-list" aria-label="选择人脸查看详情"><span class="face-empty">等待检测人脸...</span></div>
+        <div class="face-hint" id="faceHint">选择人脸查看独立曲线、姿态和分类分数</div>
+        <div class="expr-hero">
+          <div>
+            <div id="exprZh" class="expr-main-label" style="color:var(--text-secondary)">等待画面...</div>
+            <div id="exprEn" class="expr-sub-en">WAITING</div>
+          </div>
+          <div class="expr-hero-right tabular">
+            <div id="exprConf" class="expr-conf">0.0%</div>
+            <div id="exprHold" class="expr-hold" data-motion>已持续 0.0 秒</div>
+          </div>
+        </div>
+
+        <div class="prob-list tabular"></div>
+
+        <div class="score-detail tabular" data-motion>
+          <div class="score-pair">
+            <span>单帧最高<strong id="rawLeader">—</strong></span>
+            <span>稳定结果<strong id="stableResult">—</strong></span>
+            <span id="currentMatch" hidden></span>
+          </div>
+          <div id="scoreReason" hidden></div>
+        </div>
+
+        <details id="personalCalibration" class="personal-cal" data-motion hidden>
+          <summary>个人表情校准（可选）<span id="savedExpressions"></span></summary>
+          <p id="rawModeHint" hidden>原始帧模式不使用个人校准。请在「短时滤波与抗抖动策略」中开启平滑。</p>
+          <p id="neutralStep">1. 正对镜头，自然闭嘴放松 3 秒，点击画面下方的「校准自然脸型」。</p>
+          <p>2. 选择表情，正对镜头保持动作 2 秒，再点击「记住表情」。</p>
+          <div class="cal-controls">
+            <select id="expressionTarget" class="select-box" aria-label="选择校准表情" aria-describedby="expressionHint" onchange="updateExpressionHint()">
+              <option value="sad">难过</option>
+              <option value="anger">愤怒</option>
+              <option value="disgust">厌恶</option>
+              <option value="fear">害怕</option>
+            </select>
+            <button id="btnCalExpression" class="btn btn-primary" onclick="calibrateExpression()" disabled>记住表情</button>
+          </div>
+          <p id="expressionHint" aria-live="polite"></p>
+          <p>仅对所选临时 ID 的本次跟踪有效。重新校准自然脸型或重置所选曲线会清除已记住的表情。</p>
+        </details>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">头部姿态角与关键点状态</div>
+          <span id="poseBadge" class="badge-status" style="background:var(--bg-pill);color:var(--text-secondary)">等待检测</span>
+        </div>
+
+        <div class="pose-grid tabular">
+          <div class="pose-row">
+            <span class="pose-name">偏航 Yaw</span>
+            <div class="pose-track"><div class="pose-mid"></div><div id="poseYawBar" class="pose-bar"></div></div>
+            <span id="poseYawVal" class="pose-val">+0.0°</span>
+          </div>
+          <div class="pose-row">
+            <span class="pose-name">俯仰 Pitch</span>
+            <div class="pose-track"><div class="pose-mid"></div><div id="posePitchBar" class="pose-bar"></div></div>
+            <span id="posePitchVal" class="pose-val">+0.0°</span>
+          </div>
+          <div class="pose-row">
+            <span class="pose-name">翻滚 Roll</span>
+            <div class="pose-track"><div class="pose-mid"></div><div id="poseRollBar" class="pose-bar"></div></div>
+            <span id="poseRollVal" class="pose-val">+0.0°</span>
+          </div>
+        </div>
+
+        <div class="pose-footer tabular">
+          <span style="color:var(--text-secondary)">68 点可见比例</span>
+          <strong id="visRatioText" style="color:var(--text-primary)">0%</strong>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title" data-legacy hidden data-motion>双后端与时序滤波控制</div>
+          <div class="card-title" data-v8 data-motion hidden>五类识别与时序滤波</div>
+          <div class="card-title" data-still>图片分类与显示</div>
+        </div>
+
+        <div class="ctrl-block" data-legacy hidden>
+          <span class="ctrl-label">关键点提取后端（热切换对比大角度鲁棒性）</span>
+          <div class="seg-control" id="backendSeg">
+            <button data-val="hrffa" class="active" onclick="setBackend('hrffa')">HRFFA ONNX（大姿态）</button>
+            <button data-val="mediapipe" onclick="setBackend('mediapipe')">MediaPipe（高帧率）</button>
+          </div>
+        </div>
+
+        <div class="ctrl-block" data-legacy hidden>
+          <span class="ctrl-label">下游表情分类引擎</span>
+          <div class="seg-control" id="engineSeg">
+            <button data-val="ml" class="active" onclick="setEngine('ml')">机器学习模型（4类）</button>
+            <button data-val="rules" onclick="setEngine('rules')">FACS 规则基线（4类）</button>
+          </div>
+        </div>
+
+        <div class="ctrl-block" data-v8 hidden>
+          <span class="ctrl-label" id="fusionLabel">五类表情 · 分类模式对比</span>
+          <div class="seg-control" id="fusionSeg" role="group" aria-labelledby="fusionLabel">
+            <button data-val="fusion" onclick="setFusionMode('fusion')">双路融合</button>
+            <button data-val="landmarks" onclick="setFusionMode(this.dataset.val)">仅关键点</button>
+            <button data-val="cnn" onclick="setFusionMode('cnn')">仅图像 CNN</button>
+          </div>
+          <p id="fusionHint" aria-live="polite"></p>
+          <p id="poutCompareTip" hidden><span data-motion>暂停画面后切换分类模式，可对比同一帧的五类分数。</span><span data-still>切换分类模式，可对比同一张图片的五类分数。</span></p>
+        </div>
+
+        <div class="ctrl-block" data-motion>
+          <span class="ctrl-label">短时滤波与抗抖动策略</span>
+          <select id="filterSelect" class="select-box" onchange="setFilter(this.value)">
+            <option value="ema_hyst">EMA(0.18) + 滞回 + 3帧确认（推荐，最稳）</option>
+            <option value="ma7_hyst">滑动均值 MA(7) + 滞回 + 3帧确认</option>
+            <option value="ma11_hyst">滑动均值 MA(11) + 强防抖 (4帧确认)</option>
+            <option value="raw">关闭平滑 Raw(1)（原始帧对比）</option>
+          </select>
+          <div data-legacy hidden>
+            <div class="stability-control">
+              <label class="toggle-item">
+                <input type="checkbox" id="chkDynamicWeight" disabled onchange="setDynamicWeight(this.checked)" aria-describedby="stabilityHint" />
+                动态防抖
+              </label>
+              <span class="tabular" id="stabilityStatus">等待状态</span>
+            </div>
+            <p id="stabilityHint">只稳定显示的表情标签，单帧分数保持不变。</p>
+            <div class="stability-control">
+              <label class="toggle-item">
+                <input type="checkbox" id="chkNeutralGuard" disabled onchange="setNeutralGuard(this)" />
+                平视自然保护
+              </label>
+              <span id="guardStatus" class="tabular" style="color:var(--accent);font-size:12px"></span>
+            </div>
+            <p id="guardHint" style="font-size:11.5px;color:var(--text-secondary);margin-top:4px">持续平视、闭嘴且嘴角未下撇时，减少自然脸被判为难过的情况。轻微的难过也可能被忽略。</p>
+            <p id="blinkGuardHint" hidden style="font-size:11.5px;color:var(--text-secondary);margin-top:4px"></p>
+          </div>
+        </div>
+
+        <div class="ctrl-block" data-legacy hidden data-motion>
+          <span class="ctrl-label" id="surpriseControlLabel">惊讶灵敏度（四类模型专用）</span>
+          <div class="seg-control" id="surpriseSeg" style="grid-template-columns:1fr 1fr 1fr">
+            <button data-val="low" onclick="setSurprise('low')">低 (0.45)</button>
+            <button data-val="standard" class="active" onclick="setSurprise('standard')">标准 (0.65)</button>
+            <button data-val="high" onclick="setSurprise('high')">原始 (1.0)</button>
+          </div>
+        </div>
+
+        <div class="ctrl-block">
+          <div class="toggle-row">
+            <label class="toggle-item">
+              <input type="checkbox" id="chkMesh" checked onchange="syncDisplayFlags()" />
+              显示 68 关键点与轮廓
+            </label>
+            <label class="toggle-item">
+              <input type="checkbox" id="chkBbox" checked onchange="syncDisplayFlags()" />
+              显示人脸框和预测文字
+            </label>
+          </div>
+          <div id="weightNote" class="weight-note tabular">当前模型：加载中...</div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <section id="debugDrawer" class="debug-drawer">
+    <div class="debug-box">
+      <div class="debug-head">
+        <span data-legacy hidden><strong>实时调试日志</strong><span data-motion>（原始分类分数 / 平滑分数 / 切换原因 / 闭口嘴部开合 marIn、眼开合 ear、眉眼距 brow）</span><span data-still> · 图片单帧分类分数与关键点</span></span>
+        <span data-v8 hidden><strong>实时调试日志</strong> · <span id="fusionDebug"></span> · 自然 / 微笑 / 惊讶 / 皱眉 / 嘟嘴</span>
+        <span id="debugLogPath" style="color:var(--accent)">日志文件：outputs/debug_live.log</span>
+      </div>
+      <div id="debugPre" class="debug-pre">等待推理帧...</div>
+    </div>
+  </section>
+
+  <div id="toast"></div>
+
+  <script>
+    // Canvas needs concrete colors. Use the same palette for the plot and its labels.
+    const theme = getComputedStyle(document.documentElement);
+    const themeColor = key => theme.getPropertyValue("--" + key).trim();
+    const CLASS_META = {
+      neutral: { zh: "自然", en: "NEUTRAL", color: themeColor("neutral") },
+      smile:   { zh: "微笑", en: "SMILE", color: themeColor("emerald") },
+      surprise:{ zh: "惊讶", en: "SURPRISE", color: themeColor("amber") },
+      sad:     { zh: "难过", en: "SAD", color: themeColor("blue") },
+      anger:   { zh: "愤怒", en: "ANGER", color: themeColor("rose") },
+      disgust: { zh: "厌恶", en: "DISGUST", color: "#547016" },
+      fear:    { zh: "害怕", en: "FEAR", color: "#7644b8" },
+      frown:   { zh: "皱眉", en: "FROWN", color: themeColor("rose") },
+      pout:    { zh: "嘟嘴", en: "POUT", color: themeColor("blue"), title: "双唇撅起或下唇前顶" },
+      "No Face": { zh: "未检测到人脸", en: "NO FACE", color: themeColor("text-secondary") },
+      "Unknown": { zh: "识别不确定", en: "UNCERTAIN", color: themeColor("amber") },
+    };
+
+    const TREND_STYLE = {
+      positive_active: { bg: "var(--green-soft)", border: "#a5decd", color: "var(--emerald)" },
+      calm_stable:     { bg: "var(--bg-pill)", border: "var(--border-strong)", color: "var(--neutral)" },
+      subdued_low:     { bg: "var(--accent-soft)", border: "var(--accent-border)", color: "var(--blue)" },
+      alert_surprised: { bg: "var(--amber-soft)", border: "#efd09c", color: "var(--amber)" },
+      fluctuating:     { bg: "#fff0e6", border: "#ffc5a1", color: "#a64309" },
+      mixed_moderate:  { bg: "#f2f8e9", border: "#cfdfac", color: "#547016" },
+      observing:       { bg: "var(--accent-soft)", border: "var(--accent-border)", color: "var(--accent)" },
+    };
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    async function postAction(url, payload, quietSuccess = false) {
+      try {
+        const res = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          signal: quietSuccess ? AbortSignal.timeout(10000) : undefined,
+          body: JSON.stringify(payload || {}),
+        });
+        const data = await res.json();
+        if (data.message && (!quietSuccess || !data.ok)) showToast(data.message);
+        else if (quietSuccess && !data.ok) showToast("视频操作失败，请重试");
+        return data;
+      } catch (e) {
+        showToast("请求失败，请检查后端服务");
+        return null;
+      }
+    }
+
+    function setActiveButton(groupId, attr, val) {
+      document.querySelectorAll(`#${groupId} button`).forEach(btn => {
+        btn.classList.toggle("active", btn.getAttribute(attr) === String(val));
+      });
+    }
+
+    async function setBackend(b) {
+      const r = await postAction("/api/config", { backend: b });
+      if (r && r.ok) {
+        setActiveButton("backendSeg", "data-val", r.backend);
+        setActiveButton("engineSeg", "data-val", r.engine);
+      }
+    }
+
+    async function setEngine(eng) {
+      const r = await postAction("/api/config", { engine: eng });
+      if (r && r.ok) setActiveButton("engineSeg", "data-val", r.engine);
+    }
+
+    const fusionModes = {
+      fusion: { label: "双路融合", hint: "拼接 MediaPipe 关键点特征和自训练图像 CNN 特征，再进行五类分类。" },
+      landmarks: { label: "仅关键点", hint: "仅使用 MediaPipe 关键点分支的分类分数。" },
+      cnn: { label: "仅图像 CNN", hint: "仅使用自训练图像 CNN 的分类分数，MediaPipe 仍负责定位人脸。" },
+    };
+    const poutModes = {
+      fusion: { label: "增强融合", hint: "保留原版融合，使用 68 点坐标和 51 项面部动作系数复核嘟嘴。" },
+      baseline: { label: "原版融合", hint: "将图像 CNN 特征和 68 点坐标特征拼接后进行分类。" },
+      motion: { label: "动作＋坐标", hint: "直接根据 51 项面部动作系数和 68 点坐标进行五类分类，不调用图像 CNN。" },
+      landmarks: { label: "仅关键点", hint: "仅使用 68 点坐标进行分类。" },
+      cnn: { label: "仅图像 CNN", hint: "仅使用图像 CNN 进行分类，MediaPipe 仍负责定位人脸。" },
+    };
+    const fusionSeg = document.getElementById("fusionSeg");
+    const landmarkButton = fusionSeg.querySelector('[data-val="landmarks"]');
+    const baselineButton = document.createElement("button");
+    baselineButton.dataset.val = "baseline";
+    baselineButton.textContent = poutModes.baseline.label;
+    baselineButton.onclick = () => setFusionMode("baseline");
+    let availableModes = fusionModes;
+    let fusionButtons = fusionSeg.querySelectorAll("button");
+    let switchingFusion = false;
+
+    function setFusionOptions(enhanced) {
+      const modes = enhanced ? poutModes : fusionModes;
+      if (modes === availableModes) return;
+      availableModes = modes;
+      const main = fusionSeg.querySelector('[data-val="fusion"]');
+      main.textContent = modes.fusion.label;
+      landmarkButton.dataset.val = enhanced ? "motion" : "landmarks";
+      landmarkButton.textContent = modes[landmarkButton.dataset.val].label;
+      if (enhanced) main.after(baselineButton);
+      else baselineButton.remove();
+      fusionSeg.classList.toggle("four-modes", enhanced);
+      fusionButtons = fusionSeg.querySelectorAll("button");
+      document.getElementById("poutCompareTip").hidden = !enhanced;
+    }
+
+    async function setFusionMode(mode) {
+      if (!connected || switchingFusion || imageUploading || !Object.hasOwn(availableModes, mode)) return;
+      switchingFusion = true;
+      fusionButtons.forEach(b => b.disabled = true);
+      syncMarkButtons();
+      try {
+        await postAction("/api/config", {fusion_mode: mode});
+        markFrame = null;
+        await pollState();
+      } finally {
+        switchingFusion = false;
+        fusionButtons.forEach(b => b.disabled = !connected);
+        syncMarkButtons();
+      }
+    }
+
+    function renderModel(d) {
+      const overlay = document.getElementById("overlayBackend");
+      const weights = document.getElementById("weightNote");
+      setFusionOptions(Boolean(d.v8_active && d.v8_pout_active));
+      if (d.v8_active) {
+        const mode = Object.hasOwn(availableModes, d.fusion_mode) ? d.fusion_mode : "fusion";
+        const {label, hint} = availableModes[mode];
+        for (const button of fusionButtons) {
+          const active = button.dataset.val === mode;
+          button.classList.toggle("active", active);
+          button.setAttribute("aria-pressed", String(active));
+          button.disabled = switchingFusion;
+        }
+        document.getElementById("fusionHint").textContent = hint;
+        const modeName = "五类表情 · " + label;
+        document.getElementById("fusionDebug").textContent = modeName;
+        overlay.textContent = "MediaPipe · " + modeName;
+        weights.textContent = modeName + (d.image || d.filter_preset === "raw" ? " · 单帧结果" : " · 时序平滑");
+        return;
+      }
+      overlay.textContent = d.backend === "hrffa" ? "HRFFA-ViTT-256 ONNX"
+        : d.v7_active ? "MediaPipe v7" : d.v6_active ? "MediaPipe v6" : "MediaPipe FaceLandmarker";
+      weights.textContent = d.engine === "rules" ? "当前使用四类规则基线" : `当前模型：${d.model_tag}`;
+      const modelVersion = d.model_tag?.match(/deploy_(v\d+)_/)?.[1] || "";
+      document.querySelector('#engineSeg [data-val="ml"]').textContent = `机器学习模型 ${modelVersion}（${d.model_class_count || 4}类）`;
+      setActiveButton("backendSeg", "data-val", d.backend);
+      setActiveButton("engineSeg", "data-val", d.engine);
+    }
+
+    async function setFilter(preset) {
+      await postAction("/api/config", { filter_preset: preset });
+    }
+
+    async function setSurprise(preset) {
+      const r = await postAction("/api/config", { surprise_preset: preset });
+      if (r && r.ok) setActiveButton("surpriseSeg", "data-val", preset);
+    }
+
+    function toggleDebugDrawer() {
+      const el = document.getElementById("debugDrawer");
+      el.classList.toggle("open");
+      if (el.classList.contains("open")) el.scrollIntoView({ behavior: "smooth", block: "end" });
+    }
+
+    async function setTrendSec(sec) {
+      const r = await postAction("/api/config", { trend_sec: sec });
+      if (r && r.ok) setActiveButton("trendSecSeg", "data-sec", sec);
+    }
+
+    const imageInput = document.getElementById("imageInput");
+    const imageOverlay = document.getElementById("imageOverlay");
+    let stillImage = null, imageUploading = false, savingDisplay = false;
+    const mesh = document.getElementById("chkMesh");
+    const bbox = document.getElementById("chkBbox");
+    const cleanView = document.getElementById("btnCleanView");
+    const previewBadges = document.getElementById("previewBadges");
+    const visibilityLegend = previewBadges.querySelector(".vis-legend");
+    let displayed = {show_mesh: true, show_bbox: true};
+    let lastVisible = displayed;
+
+    function renderDisplayFlags(flags) {
+      const {show_mesh, show_bbox} = flags;
+      if (typeof show_mesh === "boolean" && typeof show_bbox === "boolean") {
+        displayed = {show_mesh, show_bbox};
+      }
+      mesh.checked = displayed.show_mesh;
+      bbox.checked = displayed.show_bbox;
+      const clean = !mesh.checked && !bbox.checked;
+      // 仅在至少一项可见时记住组合，避免轮询把恢复值覆盖成全关。
+      if (!clean) lastVisible = displayed;
+      previewBadges.hidden = clean;
+      visibilityLegend.hidden = !mesh.checked;
+      cleanView.textContent = clean ? "显示标注" : "隐藏标注";
+      cleanView.title = clean ? "按上次设置显示关键点、人脸框和预测文字" : "隐藏关键点、人脸框和预测文字";
+      cleanView.setAttribute("aria-pressed", String(clean));
+    }
+
+    function toggleCleanView() {
+      if (!cleanView.disabled) {
+        return syncDisplayFlags(displayed.show_mesh || displayed.show_bbox
+          ? {show_mesh: false, show_bbox: false} : lastVisible);
+      }
+    }
+
+    async function syncDisplayFlags(next = {show_mesh: mesh.checked, show_bbox: bbox.checked}) {
+      if (savingDisplay) return;
+      savingDisplay = true;
+      syncPlayback();
+      try {
+        const result = await postAction("/api/config", next);
+        renderDisplayFlags(result?.ok ? next : displayed);
+        await pollState();
+      } finally {
+        savingDisplay = false;
+        syncPlayback();
+      }
+    }
+
+    async function checkImage(file) {
+      if (!file.size) throw new Error("图片为空，请重新选择。");
+      if (file.size > 20 * 1024 * 1024) throw new Error("图片超过 20 MiB，请先压缩。");
+      const supported = /^image\/(jpe?g|pjpeg|png|webp|bmp|x-bmp|x-ms-bmp|avif)$/i.test(file.type);
+      const byName = (!file.type || file.type === "application/octet-stream") && /\.(jpe?g|png|webp|bmp|avif)$/i.test(file.name);
+      if (!supported && !byName) throw new Error("请选择 JPG、PNG、WebP、BMP 或 AVIF 图片。");
+      const local = URL.createObjectURL(file);
+      try {
+        const img = new Image();
+        await new Promise((resolve, reject) => {
+          img.onload = resolve;
+          img.onerror = () => reject(new Error("无法读取图片，请检查文件或转换为 JPG、PNG 格式。"));
+          img.src = local;
+        });
+        if (img.naturalWidth * img.naturalHeight > 32000000) throw new Error("图片超过 3200 万像素，请先缩小尺寸。");
+      } finally {
+        URL.revokeObjectURL(local);
+      }
+    }
+
+    async function openImage(file) {
+      if (!file || imageUploading) return;
+      if (playbackBusy || drag || switchingFusion || marking) return showToast("当前操作尚未完成，请稍后再打开图片。");
+      imageUploading = true;
+      activePoll?.abort();
+      activePoll = null;
+      imageOverlay.hidden = false;
+      imageOverlay.textContent = "正在读取图片…";
+      syncPlayback();
+      try {
+        await checkImage(file);
+        imageOverlay.textContent = "正在识别图片…";
+        const res = await fetch("/api/image", {
+          method: "POST", body: file, signal: AbortSignal.timeout(30000),
+          headers: {
+            "X-Image-Name": encodeURIComponent(file.name || "剪贴板图片.png"),
+            "Content-Type": file.type || "application/octet-stream",
+          },
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) showToast(data.message || "无法打开这张图片。");
+        else markFrame = null;
+      } catch (err) {
+        showToast(err instanceof TypeError || err instanceof DOMException || err instanceof SyntaxError
+          ? "图片识别请求失败，请检查本地服务。" : err.message);
+      } finally {
+        await pollState(true);
+        imageUploading = false;
+        imageOverlay.hidden = true;
+        syncPlayback();
+      }
+    }
+
+    imageInput.addEventListener("change", () => {
+      const [file] = imageInput.files;
+      imageInput.value = "";
+      openImage(file);
+    });
+
+    function acceptImageTransfer(transfer) {
+      if (!transfer) return;
+      const files = Array.from(transfer.files);
+      if (files.length > 1) return showToast("每次只能识别一张图片。");
+      if (files.length) return openImage(files[0]);
+      showToast("不直接读取图片网址。请在网页上选择「复制图片」后粘贴，或先保存到本地。");
+    }
+
+    document.addEventListener("keydown", e => {
+      if (e.repeat && (e.ctrlKey || e.metaKey) && e.code === "KeyV" && !e.target.isContentEditable &&
+          !e.target.closest?.("textarea, input[type=text], [role=textbox]")) e.preventDefault();
+    });
+    document.addEventListener("paste", e => {
+      if (e.target.isContentEditable || e.target.closest?.("textarea, input[type=text], [role=textbox]")) return;
+      const transfer = e.clipboardData;
+      if (!transfer || (!transfer.files.length && !transfer.types.includes("text/uri-list") &&
+          !/^\s*(https?:|data:image\/)/i.test(transfer.getData("text/plain")) &&
+          !/<img\b/i.test(transfer.getData("text/html")))) return;
+      e.preventDefault();
+      acceptImageTransfer(transfer);
+    });
+    document.addEventListener("dragover", e => {
+      e.preventDefault();
+      if (imageUploading) return;
+      e.dataTransfer.dropEffect = "copy";
+      imageOverlay.textContent = "松开以识别本地图片";
+      imageOverlay.hidden = false;
+    });
+    document.addEventListener("dragleave", e => {
+      if (!e.relatedTarget && !imageUploading) imageOverlay.hidden = true;
+    });
+    document.addEventListener("drop", e => {
+      e.preventDefault();
+      if (imageUploading) return;
+      imageOverlay.hidden = true;
+      acceptImageTransfer(e.dataTransfer);
+    });
+
+    function renderImage(d) {
+      const previous = stillImage;
+      stillImage = d.image || null;
+      document.body.classList.toggle("is-image", Boolean(stillImage));
+      document.getElementById("btnCamera").classList.toggle("btn-primary", !stillImage && !d.video);
+      document.getElementById("btnOpenVideo").classList.toggle("btn-primary", Boolean(d.video));
+      document.getElementById("btnOpenImage").classList.toggle("btn-primary", Boolean(stillImage));
+      document.getElementById("imageInfo").hidden = !stillImage;
+      if (previous?.source_id !== stillImage?.source_id) {
+        markFrame = null;
+        document.getElementById("markResult").textContent = "";
+        if (!stillImage && !markPanel.open) startLivePreview();
+      }
+      if (!savingDisplay) renderDisplayFlags(d);
+      if (!stillImage) return;
+      const name = document.getElementById("imageName");
+      if (previous?.source_id !== stillImage.source_id) {
+        name.title = name.textContent = stillImage.name || "剪贴板图片";
+        document.getElementById("imageSize").textContent = `${stillImage.width} × ${stillImage.height}`;
+      }
+      const status = document.getElementById("imageStatus");
+      const next = !stillImage.ready ? "正在识别…"
+        : !d.detected ? "未检测到人脸" : `已识别 ${d.faces?.length || 1} 张人脸`;
+      if (status.textContent !== next) status.textContent = next;
+    }
+
+    const videoControls = document.getElementById("videoControls");
+    const seek = document.getElementById("videoSeek");
+    const pauseButton = document.getElementById("btnPause");
+    let video = null, paused = false, connected = false;
+    let drag = null, seekTarget = null, playbackBusy = false, restoreSeekFocus = false;
+    let cancelledPointer = null;
+
+    function videoTime(seconds) {
+      if (!Number.isFinite(seconds)) return "--:--";
+      const n = Math.floor(seconds);
+      const two = value => String(value).padStart(2, "0");
+      return (n >= 3600 ? Math.floor(n / 3600) + ":" : "") + two(Math.floor(n / 60) % 60) + ":" + two(n % 60);
+    }
+
+    function paintPosition() {
+      const {frame_count: count, fps, ended, seeking} = video;
+      const index = drag?.frame_index ?? seekTarget?.frame_index ?? video.frame_index;
+      const last = Math.max(count - 1, 0);
+      if (!drag) {
+        seek.max = last;
+        seek.value = index;
+      }
+      seek.style.setProperty("--played", (last ? index / last * 100 : ended ? 100 : 0) + "%");
+      const duration = fps > 0 && count ? videoTime(count / fps) : "--:--";
+      const current = index === last && count && fps > 0 ? duration : videoTime(fps > 0 ? index / fps : NaN);
+      const frame = count ? `第 ${index + 1} / ${count} 帧` : `第 ${index + 1} 帧 · 长度未知`;
+      document.getElementById("videoCurrent").textContent = current;
+      document.getElementById("videoDuration").textContent = duration;
+      document.getElementById("videoPosition").textContent = !connected ? "等待重连"
+        : seeking || seekTarget ? "正在定位…" : frame;
+      seek.setAttribute("aria-valuetext", current + "，" + frame);
+    }
+
+    function syncPlayback() {
+      if (video && videoControls.hidden) {
+        videoControls.prepend(pauseButton);
+        videoControls.hidden = false;
+      } else if (!video && !videoControls.hidden) {
+        document.getElementById("btnCalNeutral").before(pauseButton);
+        videoControls.hidden = true;
+      }
+      const busy = playbackBusy || imageUploading || !!drag;
+      const blocked = !connected || busy || !!video?.seeking || !!seekTarget;
+      pauseButton.hidden = Boolean(stillImage);
+      pauseButton.disabled = blocked || !!stillImage;
+      document.getElementById("btnCamera").disabled = busy;
+      document.getElementById("btnOpenVideo").disabled = busy;
+      document.getElementById("btnOpenImage").disabled = busy;
+      cleanView.disabled = mesh.disabled = bbox.disabled = savingDisplay || blocked;
+      document.getElementById("btnSnapshot").disabled = savingDisplay || blocked || !!(stillImage && !stillImage.ready);
+      document.getElementById("playText").textContent = video
+        ? video.ended ? "重播" : paused ? "播放" : "暂停" : paused ? "继续播放" : "暂停画面";
+      pauseButton.title = video ? "空格键切换播放或暂停" : "";
+      seek.disabled = !connected || playbackBusy || imageUploading || !!seekTarget || !video || video.seeking || video.frame_count < 2;
+      if (video) {
+        document.getElementById("playIcon").setAttribute("d", video.ended
+          ? "M12 3a9 9 0 1 1-8.7 11h3.2A6 6 0 1 0 8 7.5L11 11H2V2l3.8 3.5A9 9 0 0 1 12 3Z"
+          : paused ? "M6 3v18l15-9Z" : "M5 4h5v16H5zM14 4h5v16h-5z");
+        paintPosition();
+      }
+      if (restoreSeekFocus && !seek.disabled) {
+        if (document.activeElement === document.body) seek.focus({preventScroll: true});
+        restoreSeekFocus = false;
+      }
+      syncMarkButtons();
+    }
+
+    function renderPlayback(d) {
+      // 切换视频后，旧进度条的松手事件不能定位到新视频。
+      if (video?.source_id !== d.video?.source_id) {
+        resetSeek();
+        if (d.image) {
+          seek.value = seek.max = 0;
+          seek.style.setProperty("--played", "0%");
+        }
+      }
+      video = d.video || null;
+      paused = d.paused;
+      connected = true;
+      if (!playbackBusy && !video?.seeking) seekTarget = null;
+      syncPlayback();
+    }
+
+    function resetSeek() {
+      if (drag?.pointerId != null) cancelledPointer = drag.pointerId;
+      drag = seekTarget = null;
+      restoreSeekFocus = false;
+      seek.blur();
+    }
+
+    async function runPlayback(url, payload, quiet = true) {
+      if (playbackBusy || imageUploading) return;
+      playbackBusy = true;
+      syncPlayback();
+      try {
+        const result = await postAction(url, payload, quiet);
+        if (!result?.ok) seekTarget = null;
+        // 只允许用操作完成后取得的画面做标记。
+        markFrame = null;
+        await pollState();
+      } finally {
+        playbackBusy = false;
+        if (!video?.seeking) seekTarget = null;
+        syncPlayback();
+      }
+    }
+
+    function changeSource(url, payload) {
+      if (!drag) return runPlayback(url, payload, false);
+    }
+
+    function togglePause() {
+      if (pauseButton.disabled) return;
+      return runPlayback("/api/toggle_pause", video ? {source_id: video.source_id} : {}, !!video);
+    }
+
+    function beginSeek(pointerId = null) {
+      if (seek.disabled || drag) return;
+      drag = {source_id: video.source_id, frame_index: Number(seek.value), pointerId, resume_if_ended: !paused};
+      syncPlayback();
+    }
+
+    function finishSeek(cancelled = false) {
+      if (!drag) return;
+      const {source_id, frame_index, resume_if_ended} = drag;
+      drag = null;
+      if (cancelled || seek.disabled || video?.source_id !== source_id) {
+        syncPlayback();
+        return;
+      }
+      // 拖动时仅预览时间，松手后一次定位，保留服务端播放或暂停状态。
+      seekTarget = {source_id, frame_index, resume_if_ended};
+      restoreSeekFocus = document.activeElement === seek;
+      runPlayback("/api/seek", seekTarget);
+    }
+
+    seek.addEventListener("pointerdown", e => {
+      if (e.isPrimary && e.button === 0) {
+        cancelledPointer = null;
+        beginSeek(e.pointerId);
+        if (drag) seek.setPointerCapture(e.pointerId);
+      }
+    });
+    seek.addEventListener("input", () => {
+      if (cancelledPointer != null) {
+        if (video) paintPosition();
+        return;
+      }
+      if (!drag) beginSeek();
+      if (!drag) return;
+      drag.frame_index = Number(seek.value);
+      paintPosition();
+    });
+    seek.addEventListener("change", () => {
+      if (drag?.pointerId === null) finishSeek();
+    });
+    window.addEventListener("pointerup", e => {
+      if (e.pointerId === cancelledPointer) cancelledPointer = null;
+      if (e.pointerId === drag?.pointerId) finishSeek();
+    });
+    window.addEventListener("pointercancel", e => {
+      if (e.pointerId === cancelledPointer) cancelledPointer = null;
+      if (e.pointerId === drag?.pointerId) finishSeek(true);
+    });
+    window.addEventListener("blur", () => {
+      cancelledPointer = null;
+      finishSeek(true);
+    });
+    document.addEventListener("keydown", e => {
+      if (!video || e.code !== "Space" || e.defaultPrevented || e.isComposing || e.ctrlKey || e.metaKey ||
+          e.altKey || e.shiftKey || e.target.isContentEditable || (e.target !== seek &&
+          e.target.closest?.("input, textarea, select, button, summary, a, [role=textbox]"))) return;
+      e.preventDefault();
+      if (!e.repeat) togglePause();
+    });
+
+    async function saveSnapshot() {
+      await postAction("/api/snapshot", {});
+    }
+
+    const expressionHints = {
+      sad: "眉头向中间靠拢并轻轻上提，嘴角向下撇，头保持正直。",
+      anger: "眉头向中间收紧并下压，双眼微眯，抿紧嘴唇。",
+      disgust: "皱起鼻子，向上提起上唇，眼睛稍微眯起。",
+      fear: "眉毛上提并向中间靠拢，睁大眼睛，嘴微张，嘴角向两侧拉开。",
+    };
+    function updateExpressionHint() {
+      const target = document.getElementById("expressionTarget").value;
+      document.getElementById("expressionHint").textContent = expressionHints[target];
+    }
+    updateExpressionHint();
+
+    let selectedTrack = null;
+    let savedExpressions = [];
+    let savingExpression = false;
+    const labelZh = label => CLASS_META[label]?.zh || label;
+
+    const markPanel = document.getElementById("markPanel");
+    const legacyMarkLabels = ["neutral", "smile", "surprise", "sad", "anger", "disgust", "fear"];
+    const fiveLabels = ["neutral", "smile", "surprise", "frown", "pout"];
+    const ratioId = c => "r" + c.split("_").map(word => word[0].toUpperCase() + word.slice(1)).join("");
+    let markButtons = [];
+    let classSignature = "";
+
+    function renderClasses(d) {
+      // 所有图例、分数和占比都按同一份类别顺序生成。仅采用本页已定义的类别。
+      const supported = d.v8_active ? fiveLabels : legacyMarkLabels;
+      const classes = d.class_names?.filter(c => supported.includes(c));
+      const names = classes?.length ? classes : d.v8_active ? fiveLabels : legacyMarkLabels.slice(0, 4);
+      const signature = Boolean(d.v8_active) + ":" + names.join(",");
+      if (signature === classSignature) return names;
+      classSignature = signature;
+      document.querySelectorAll("[data-legacy]").forEach(el => el.hidden = Boolean(d.v8_active));
+      document.querySelectorAll("[data-v8]").forEach(el => el.hidden = !d.v8_active);
+
+      const legend = document.querySelector(".wave-legend");
+      const ratios = document.querySelector(".ratio-chips");
+      const bars = document.querySelector(".prob-list");
+      legend.replaceChildren(document.getElementById("obsSpan"));
+      ratios.replaceChildren(document.getElementById("rSwitch").parentElement);
+      bars.replaceChildren();
+      for (const c of names) {
+        const {color, zh, title = zh} = CLASS_META[c];
+        const item = document.createElement("span");
+        item.title = title;
+        item.innerHTML = `<i class="swatch" style="background:${color}"></i>${zh}`;
+        legend.lastElementChild.before(item);
+        const chip = document.createElement("span");
+        chip.className = "ratio-chip";
+        chip.title = title;
+        chip.innerHTML = `${zh}<strong id="${ratioId(c)}">0%</strong>`;
+        ratios.lastElementChild.before(chip);
+        const row = document.createElement("div");
+        row.className = "prob-item";
+        row.title = title;
+        row.innerHTML = `<div class="prob-label"><i class="prob-dot" style="background:${color}"></i>${zh}</div>
+          <div class="prob-track"><div id="bar_${c}" class="prob-fill" style="background:${color}"></div></div>
+          <div id="pct_${c}" class="prob-pct">0%</div>`;
+        bars.append(row);
+      }
+
+      // 旧版四类和七类共用七类人工标记。五类模型使用自己的独立标记集。
+      const labels = d.v8_active ? fiveLabels : legacyMarkLabels;
+      document.getElementById("markKeys").textContent = "1–" + labels.length;
+      document.getElementById("markResult").textContent = "";
+      markButtons = labels.map((label, index) => {
+        const button = document.createElement("button");
+        button.className = "btn";
+        button.dataset.label = label;
+        button.disabled = true;
+        button.title = CLASS_META[label].title || labelZh(label);
+        button.style.setProperty("--mark-color", CLASS_META[label].color);
+        button.setAttribute("aria-keyshortcuts", String(index + 1));
+        const key = document.createElement("kbd");
+        key.textContent = String(index + 1);
+        key.setAttribute("aria-hidden", "true");
+        button.append(key, labelZh(label));
+        button.onclick = () => markExpression(label);
+        return button;
+      });
+      document.getElementById("markActions").replaceChildren(...markButtons);
+      return names;
+    }
+    let markFrame = null;
+    let marking = false;
+    const previewHint = document.getElementById("previewHint");
+    const previewTimeout = 1500;
+
+    function clearPreview(message) {
+      markFrame = null;
+      syncMarkButtons();
+      const image = document.getElementById("videoStream");
+      image.hidden = true;
+      image.removeAttribute("src");
+      delete image.dataset.frameId;
+      delete image.dataset.imageKey;
+      previewHint.hidden = false;
+      previewHint.textContent = message;
+      document.getElementById("markTarget").textContent = message;
+    }
+
+    function startLivePreview() {
+      const image = document.getElementById("videoStream");
+      delete image.dataset.frameId;
+      delete image.dataset.imageKey;
+      previewHint.hidden = true;
+      image.alt = "实时视频流";
+      image.src = "/video_feed";
+      image.hidden = false;
+    }
+
+    markPanel.addEventListener("toggle", () => {
+      if (stillImage) {
+        syncMarkButtons();
+      } else if (markPanel.open) {
+        clearPreview("等待同步画面…");
+      } else {
+        markFrame = null;
+        syncMarkButtons();
+        startLivePreview();
+      }
+      pollState();
+    });
+
+    async function copyAnnotationPath() {
+      const path = document.getElementById("markPath");
+      if (!path.textContent) return;
+      try {
+        await navigator.clipboard.writeText(path.textContent);
+        showToast("已复制标记日志的完整路径");
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents(path);
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        showToast("已选中完整路径，按 Ctrl+C 复制");
+      }
+    }
+
+    function canMark() {
+      if (!markPanel.open || marking || switchingFusion || imageUploading || !markFrame || !connected) return false;
+      return stillImage ? stillImage.ready && !playbackBusy : !pauseButton.disabled;
+    }
+
+    function syncMarkButtons() {
+      const enabled = canMark();
+      for (const btn of markButtons) btn.disabled = !enabled;
+    }
+
+    function showMarkCount(count) {
+      if (Number.isInteger(count)) document.getElementById("markCount").textContent = `本次已记 ${count} 条`;
+    }
+
+    function renderMarkPanel(d, preview) {
+      const hasFace = d.detected && selectedTrack != null;
+      const frameNumber = d.video ? d.video.frame_index + 1 : d.frame_id;
+      markFrame = null;
+      if (markPanel.open || stillImage) {
+        if (preview) {
+          const current = document.getElementById("videoStream");
+          if (current !== preview) current.replaceWith(preview);
+          previewHint.hidden = true;
+          if (hasFace) {
+            markFrame = {id: d.frame_id, frameNumber, track: selectedTrack, displayedAt: performance.now()};
+          }
+        } else {
+          clearPreview(stillImage ? "正在读取图片…" : "等待同步画面…");
+        }
+      }
+      if (stillImage) {
+        document.getElementById("markTarget").textContent = !preview ? "等待图片"
+          : hasFace ? `ID ${selectedTrack} · 图片` : "未检测到人脸";
+      } else if (!markPanel.open || preview) {
+        const state = d.paused ? "已暂停" : markPanel.open ? "同步预览" : "实时";
+        const frameText = preview ? ` · 第 ${frameNumber} 帧` : "";
+        document.getElementById("markTarget").textContent = hasFace
+          ? `ID ${selectedTrack} · ${state}${frameText}` : "等待人脸";
+      }
+      showMarkCount(d.annotation_count);
+      const path = document.getElementById("markPath");
+      if (path.textContent !== (d.annotation_path || "")) path.title = path.textContent = d.annotation_path || "";
+      document.getElementById("copyMarkPath").disabled = !path.textContent;
+      syncMarkButtons();
+    }
+
+    async function markExpression(label) {
+      if (!canMark()) return;
+      if (!stillImage && performance.now() - markFrame.displayedAt > previewTimeout) {
+        clearPreview("等待重新同步…");
+        return;
+      }
+      // 固定点击时已展示的 ID 和帧号，避免保存期间的轮询或换脸影响这条标记。
+      const payload = {track_id: markFrame.track, label, frame_id: markFrame.id};
+      const frameNumber = markFrame.frameNumber;
+      const imageId = stillImage?.source_id;
+      const result = document.getElementById("markResult");
+      marking = true;
+      syncMarkButtons();
+      result.classList.remove("warn");
+      result.textContent = "正在保存…";
+      try {
+        const r = await postAction("/api/mark_expression", payload);
+        if (imageId !== stillImage?.source_id) return;
+        if (r?.ok) {
+          showMarkCount(r.count);
+          result.textContent = stillImage
+            ? `已记 ID ${payload.track_id} · 实际${labelZh(label)}` + (r.raw_label ? " · 单帧" + labelZh(r.raw_label) : "")
+            : `已记 ID ${payload.track_id} 第 ${frameNumber} 帧 · 实际${labelZh(label)}`
+              + (r.raw_label && r.smooth_label ? ` · 单帧${labelZh(r.raw_label)} → 稳定${labelZh(r.smooth_label)}` : "");
+        } else {
+          result.classList.add("warn");
+          result.textContent = r?.message || "标记未确认，请检查服务状态";
+        }
+      } finally {
+        marking = false;
+        syncMarkButtons();
+      }
+    }
+
+    document.addEventListener("keydown", event => {
+      if (!markPanel.open || event.defaultPrevented || event.repeat || event.isComposing ||
+          event.ctrlKey || event.altKey || event.metaKey || event.shiftKey || !/^[1-9]$/.test(event.key)) return;
+      if (event.target.isContentEditable || event.target.closest?.("input, textarea, select, [role=textbox]")) return;
+      const button = markButtons[Number(event.key) - 1];
+      if (!button || button.disabled) return;
+      event.preventDefault();
+      button.click();
+    });
+
+    let savingWeight = false;
+    async function setDynamicWeight(enabled) {
+      const checkbox = document.getElementById("chkDynamicWeight");
+      savingWeight = true;
+      checkbox.disabled = true;
+      try {
+        const r = await postAction("/api/config", {dynamic_weight: enabled});
+        if (!r?.ok) checkbox.checked = !enabled;
+      } finally {
+        savingWeight = false;
+        await pollState();
+      }
+    }
+
+    let savingGuard = false;
+    async function setNeutralGuard(checkbox) {
+      savingGuard = true;
+      checkbox.disabled = true;
+      try {
+        await postAction("/api/config", {neutral_guard: checkbox.checked});
+      } finally {
+        savingGuard = false;
+        await pollState();
+      }
+    }
+
+    function renderDynamicWeight(d, sevenActive) {
+      const guard = document.getElementById("chkNeutralGuard");
+      const trial = d.v6_active || d.v7_active;
+      const usable = !trial && d.guard_available && !d.neutral_calibrated;
+      guard.disabled = savingGuard || !usable;
+      if (!savingGuard) guard.checked = Boolean(usable && d.neutral_guard);
+      document.getElementById("guardHint").hidden = Boolean(trial);
+      const blinkHint = document.getElementById("blinkGuardHint");
+      blinkHint.hidden = !d.v7_active;
+      if (d.v7_active) blinkHint.textContent = d.filter_preset === "raw" ? "原始帧模式不启用短暂闭眼保护。"
+        : d.neutral_calibrated ? "当前人脸已使用个人校准，不启用短暂闭眼保护。"
+        : d.blink_guard ? "短暂闭眼保护已开启，原始分数不变。" : "短暂闭眼保护未开启。";
+      document.getElementById("guardStatus").textContent = d.v7_active ? "v7 不使用平视保护"
+        : d.v6_active ? "v6 已由模型复核" : !d.guard_available
+        ? "仅限 MediaPipe v5 平滑模式" : d.neutral_calibrated
+        ? "已使用个人校准" : !d.neutral_guard ? "已关闭"
+        : d.calibration_note === "neutral_guard(relaxed)" ? "本帧已修正" : "已开启";
+      const checkbox = document.getElementById("chkDynamicWeight");
+      const status = document.getElementById("stabilityStatus");
+      const raw = d.filter_preset === "raw";
+      const available = sevenActive && !raw && typeof d.dynamic_weight === "boolean";
+      checkbox.disabled = savingWeight || !available;
+      if (!savingWeight) checkbox.checked = available && d.dynamic_weight;
+      if (!sevenActive) status.textContent = "四类模式不可用";
+      else if (raw) status.textContent = "原始帧模式不可用";
+      else if (!available) status.textContent = "等待后端状态";
+      else if (savingWeight) status.textContent = "设置中…";
+      else if (!d.dynamic_weight) status.textContent = "已关闭";
+      else if (!d.detected || !d.stability_label) status.textContent = "已开启 · 等待稳定表情";
+      else {
+        const bonus = (100 * (d.stability_bonus || 0)).toFixed(1);
+        status.textContent = `${labelZh(d.stability_label)} · 切换分差 +${bonus} 个百分点`;
+      }
+    }
+
+    function renderCalibration(d, sevenActive) {
+      const ready = selectedTrack != null && d.detected && !d.paused;
+      const rawMode = sevenActive && d.filter_preset === "raw";
+      const calBtn = document.getElementById("btnCalNeutral");
+      calBtn.disabled = d.v8_active || !ready || rawMode || savingExpression;
+      calBtn.textContent = d.neutral_calibrated ? "已校准自然脸型" : "校准自然脸型";
+      calBtn.classList.toggle("btn-teal", Boolean(d.neutral_calibrated));
+
+      document.getElementById("personalCalibration").hidden = !sevenActive;
+      savedExpressions = sevenActive && selectedTrack != null ? (d.calibrated_expressions || []) : [];
+      document.getElementById("savedExpressions").textContent = rawMode ? "原始帧模式已暂停校准" : savedExpressions.length
+        ? "已记住 " + savedExpressions.map(labelZh).join("、")
+        : d.neutral_calibrated ? "可记住表情" : "当前直接使用通用模型";
+      document.getElementById("rawModeHint").hidden = !rawMode;
+      document.getElementById("neutralStep").textContent = d.neutral_calibrated
+        ? `1. ID ${selectedTrack} 已完成自然脸型校准。`
+        : "1. 正对镜头，自然闭嘴放松 3 秒，点击画面下方的「校准自然脸型」。";
+      const saveBtn = document.getElementById("btnCalExpression");
+      saveBtn.disabled = !sevenActive || !ready || rawMode || !d.neutral_calibrated || savingExpression;
+      saveBtn.textContent = savingExpression ? "记录中…" : d.paused ? "已暂停" : !ready ? "等待人脸" : "记住表情";
+      const match = document.getElementById("currentMatch");
+      match.hidden = !sevenActive || rawMode || !d.detected || !d.matched_expression;
+      match.textContent = match.hidden ? "" : "个人匹配 " + labelZh(d.matched_expression);
+    }
+
+    async function calibrateExpression() {
+      const btn = document.getElementById("btnCalExpression");
+      if (btn.disabled || selectedTrack == null) return;
+      const label = document.getElementById("expressionTarget").value;
+      savingExpression = true;
+      btn.disabled = true;
+      try {
+        await postAction("/api/calibrate_expression", {track_id: selectedTrack, label});
+      } finally {
+        savingExpression = false;
+      }
+    }
+
+    async function calibrateNeutral() {
+      if (selectedTrack == null) return showToast("请先选择已检测的人脸");
+      if (savedExpressions.length && !confirm(`重新校准将清除 ID ${selectedTrack} 已记住的表情，继续吗？`)) return;
+      await postAction("/api/calibrate_neutral", {track_id: selectedTrack});
+    }
+
+    async function resetTimeline() {
+      if (selectedTrack == null) return showToast("请先选择已检测的人脸");
+      if (savedExpressions.length && !confirm(`重置曲线将清除 ID ${selectedTrack} 的自然脸型和已记住的表情，继续吗？`)) return;
+      await postAction("/api/reset_timeline", {track_id: selectedTrack});
+    }
+
+    function renderScores(d, classNames) {
+      const raw = d.detected ? Object.entries(d.raw_probs || {}).filter(([c]) => classNames.includes(c))
+        .sort((a,b) => b[1] - a[1])[0] : null;
+      const stable = d.smooth_label;
+      const scores = d.smoothed_probs || {};
+      document.getElementById("rawLeader").textContent = raw && raw[1] > 0
+        ? `${labelZh(raw[0])} ${Math.round(raw[1]*100)}%` : "—";
+      document.getElementById("stableResult").textContent = !d.detected ? "—" : scores[stable] != null
+        ? `${labelZh(stable)} ${Math.round(scores[stable]*100)}%` : labelZh(stable);
+      const reasons = [];
+      const note = d.switch_note || "";
+      if (d.detected) {
+        if (!d.v8_active && d.calibration_note === "blink_guard(hold)" && d.blink_guard) {
+          reasons.push("短暂闭眼保护生效，原始分数不变");
+        } else if (!d.v8_active && d.calibration_note === "neutral_guard(relaxed)") {
+          reasons.push("平视自然保护生效，已降低难过分数");
+        }
+        const candidate = note.split(" ")[1];
+        if (note.startsWith("blocked ") && classNames.includes(candidate)) {
+          reasons.push(`平滑后${labelZh(candidate)}领先幅度不足，暂不切换`);
+        } else if (note.startsWith("confirming ") && classNames.includes(candidate)) {
+          const progress = note.match(/\((\d+\/\d+)/)?.[1];
+          reasons.push(`正在确认${labelZh(candidate)}` + (progress ? `（${progress} 帧）` : ""));
+        }
+        if (!d.v8_active && [d.pose?.yaw, d.pose?.pitch, d.pose?.roll].some(angle => Math.abs(angle) > 15)) {
+          reasons.push("校准时请正对镜头");
+        }
+      }
+      const reason = document.getElementById("scoreReason");
+      reason.textContent = reasons.join(" · ");
+      reason.hidden = !reasons.length;
+    }
+
+    function renderFaces(d, label, confidence) {
+      const faces = d.faces || [];
+      selectedTrack = d.selected_track_id ?? null;
+      const list = document.getElementById("faceList");
+      document.getElementById("faceCount").textContent = `${faces.length}/${d.max_faces || 4} 人`;
+      document.getElementById("waveTrack").textContent = selectedTrack == null ? "· 未选择人脸" : `· ID ${selectedTrack}`;
+      document.getElementById("faceHint").textContent = stillImage
+        ? !stillImage.ready ? "正在识别图片…" : !faces.length ? "请尝试人脸清晰、光线充足的图片。"
+          : faces.length === 1 ? "显示当前人脸的单帧分类分数。" : `当前详情：ID ${selectedTrack}，点击其他人脸切换`
+        : selectedTrack == null ? "选择人脸查看独立曲线、姿态和分类分数" : `当前详情：ID ${selectedTrack}，点击其他人脸切换`;
+      const signature = (stillImage ? "image:" + stillImage.ready + ":" : "") + faces.map(f => f.track_id).join(",");
+      if (list.dataset.ids !== signature) {
+        list.dataset.ids = signature;
+        list.replaceChildren();
+        if (!faces.length) {
+          const empty = document.createElement("span");
+          empty.className = "face-empty";
+          empty.textContent = stillImage?.ready ? "未检测到人脸" : "等待检测人脸...";
+          list.append(empty);
+        }
+        for (const face of faces) {
+          const b = document.createElement("button");
+          b.className = "face-cell"; b.dataset.track = face.track_id;
+          const id = document.createElement("strong"); id.textContent = `ID ${face.track_id}`;
+          const result = document.createElement("span");
+          b.append(id, result);
+          b.onclick = async () => {
+            await postAction("/api/config", {selected_track_id: face.track_id});
+            if (stillImage) await pollState();
+          };
+          list.append(b);
+        }
+      }
+      for (const face of faces) {
+        const b = list.querySelector(`[data-track="${face.track_id}"]`);
+        if (!b) continue;
+        b.classList.toggle("active", face.track_id === selectedTrack);
+        b.setAttribute("aria-pressed", String(face.track_id === selectedTrack));
+        const selectedStill = stillImage && face.track_id === selectedTrack;
+        const name = selectedStill ? label : face.label;
+        const score = selectedStill ? confidence : face.confidence;
+        const meta = CLASS_META[name] || {zh:name,color:"var(--neutral)"};
+        b.lastElementChild.textContent = `${meta.zh} ${name === "Unknown" ? "—" : (score*100).toFixed(0)+"%"}`;
+        b.lastElementChild.style.color = meta.color;
+      }
+    }
+
+    async function toggleLogging() {
+      const r = await postAction("/api/toggle_logging", {});
+      if (r && r.ok) {
+        const btn = document.getElementById("btnLog");
+        btn.classList.toggle("active", r.logging);
+        btn.textContent = r.logging ? "停止并导出日志" : "开始录制日志";
+      }
+    }
+
+    async function pickVideo() {
+      showToast("正在弹出系统文件选择窗口...");
+      await changeSource("/api/pick_video", {});
+    }
+
+    async function shutdownApp() {
+      await postAction("/api/shutdown", {});
+      setTimeout(() => window.close(), 300);
+    }
+
+    function updatePoseBar(barId, valId, deg, maxDeg) {
+      const clamped = Math.max(-maxDeg, Math.min(maxDeg, deg));
+      const pct = (Math.abs(clamped) / maxDeg) * 50;
+      const bar = document.getElementById(barId);
+      bar.style.left = clamped >= 0 ? "50%" : `${50 - pct}%`;
+      bar.style.width = `${pct}%`;
+      const absD = Math.abs(deg);
+      bar.style.background = absD < 15 ? "var(--emerald)" : (absD < 35 ? "var(--amber)" : "var(--rose)");
+      document.getElementById(valId).textContent = `${deg >= 0 ? "+" : ""}${deg.toFixed(1)}°`;
+    }
+
+    function drawWaveform(classes, series) {
+      const canvas = document.getElementById("waveCanvas");
+      const dpr = window.devicePixelRatio || 1;
+      const rect = canvas.getBoundingClientRect();
+      const w = Math.max(100, Math.round(rect.width));
+      const h = Math.max(80, Math.round(rect.height));
+      if (canvas.width !== w * dpr || canvas.height !== h * dpr) {
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+      }
+      const ctx = canvas.getContext("2d");
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, w, h);
+
+      // Grid lines
+      ctx.strokeStyle = "#d4dfed";
+      ctx.lineWidth = 1;
+      ctx.setLineDash([4, 4]);
+      for (const frac of [0.25, 0.5, 0.75]) {
+        const y = Math.round(h * frac) + 0.5;
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(w, y);
+        ctx.stroke();
+      }
+      ctx.setLineDash([]);
+
+      // Y-axis subtle labels
+      ctx.fillStyle = "#536984";
+      ctx.font = "10px 'Segoe UI', sans-serif";
+      ctx.fillText("100%", 6, 13);
+      ctx.fillText("50%", 6, h * 0.5 - 4);
+      ctx.fillText("0%", 6, h - 5);
+
+      if (!series || series.length < 2) return;
+      const padL = 34, padR = 8, padT = 10, padB = 10;
+      const plotW = w - padL - padR;
+      const plotH = h - padT - padB;
+      const n = series.length;
+
+      classes.forEach((cls, cIdx) => {
+        const color = (CLASS_META[cls] && CLASS_META[cls].color) || CLASS_META.neutral.color;
+        ctx.beginPath();
+        for (let i = 0; i < n; i++) {
+          const x = padL + (i / (n - 1)) * plotW;
+          const v = Math.max(0, Math.min(1, series[i][cIdx] || 0));
+          const y = padT + (1 - v) * plotH;
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 2.1;
+        ctx.lineJoin = "round";
+        ctx.stroke();
+      });
+    }
+
+    let activePoll = null;
+    function imageKey(d) {
+      return [d.image.source_id, d.frame_id, d.image.revision, d.overlay_revision, d.fusion_mode, d.backend, d.engine].join(":");
+    }
+
+    async function pollState(afterUpload = false) {
+      if (imageUploading && !afterUpload) return;
+      // 定时轮询串行执行。切换预览模式、暂停或更改配置时，取消前一请求。
+      activePoll?.abort();
+      const request = new AbortController();
+      activePoll = request;
+      const sync = markPanel.open;
+      const timeout = setTimeout(() => request.abort(), sync && !stillImage ? previewTimeout : 5000);
+      try {
+        const readState = async withFrame => {
+          const res = await fetch(withFrame ? "/api/state?frame=1" : "/api/state", {
+            cache: "no-store", signal: request.signal,
+          });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          return res.json();
+        };
+        // 静态图片只在换图、切换分类模式或重绘覆盖层时重新传输 JPEG。
+        const withFrame = sync && !stillImage;
+        let d = await readState(withFrame);
+        if (activePoll !== request) return;
+        const current = document.getElementById("videoStream");
+        const cached = d.image?.ready && current.dataset.imageKey === imageKey(d);
+        if (!withFrame && (d.image ? d.image.ready && !cached : sync)) {
+          d = await readState(true);
+        }
+        let preview = cached ? current : null;
+        if (!cached && (d.image ? d.image.ready : sync) && d.frame_jpeg && Number.isInteger(d.frame_id)) {
+          preview = new Image();
+          preview.id = "videoStream";
+          preview.alt = d.image ? "图片识别结果" : "标记同步预览";
+          if (d.image) preview.dataset.imageKey = imageKey(d);
+          preview.dataset.frameId = String(d.frame_id);
+          preview.src = "data:image/jpeg;base64," + d.frame_jpeg;
+          // 解码期间保留旧图及其配套状态，解码成功后在同一次渲染中替换。
+          await preview.decode();
+        }
+        if (activePoll !== request || markPanel.open !== sync) return;
+        request.signal.throwIfAborted();
+        if (d.image && !d.image.ready) {
+          d.detected = false;
+          d.faces = [];
+          d.selected_track_id = null;
+        }
+        renderImage(d);
+        const classNames = renderClasses(d);
+        const scores = stillImage ? (d.detected ? d.raw_probs : {}) : d.smoothed_probs;
+        const best = stillImage && d.detected
+          ? classNames.reduce((a, b) => (scores?.[a] || 0) >= (scores?.[b] || 0) ? a : b) : null;
+        const label = !stillImage ? d.smooth_label : !d.detected ? "No Face"
+          : d.smooth_label === "Unknown" || !(scores?.[best] > 0) ? "Unknown" : best;
+        const confidence = stillImage ? scores?.[best] : d.smooth_conf;
+        renderFaces(d, label, confidence);
+        renderModel(d);
+        const sevenActive = classNames.length === 7;
+        document.querySelectorAll("#surpriseSeg button").forEach(b=>b.disabled=sevenActive);
+        document.getElementById("surpriseControlLabel").textContent = sevenActive ? "惊讶灵敏度（七类模型采用训练分数）" : "惊讶灵敏度（四类模型专用）";
+
+        document.getElementById("statusText").textContent = d.status;
+        const dot = document.getElementById("statusDot");
+        dot.className = "dot" + (d.status.includes("运行") ? "" : (d.status.includes("无法") || d.status.includes("失败") ? " err" : " warn"));
+        document.getElementById("fpsText").textContent = `${d.fps.toFixed(1)} FPS`;
+        document.getElementById("inferText").textContent = `${d.infer_ms.toFixed(1)} ms`;
+        const filter = document.getElementById("filterSelect");
+        if (d.filter_preset && filter !== document.activeElement && filter.value !== d.filter_preset) {
+          filter.value = d.filter_preset;
+        }
+        if (!stillImage) setActiveButton("trendSecSeg", "data-sec", Math.round(d.trend.window_sec));
+        if (d.surprise_preset) setActiveButton("surpriseSeg", "data-val", d.surprise_preset);
+        renderCalibration(d, sevenActive);
+        if (!stillImage) renderScores(d, classNames);
+        renderPlayback(d);
+        renderMarkPanel(d, preview);
+        if (!stillImage && !d.v8_active) renderDynamicWeight(d, sevenActive);
+        if (d.debug_log_path) document.getElementById("debugLogPath").textContent = `日志文件：${d.debug_log_path}`;
+        const pre = document.getElementById("debugPre");
+        const debugText = d.debug_lines?.join("\n") || "等待推理帧...";
+        if (pre.textContent !== debugText) {
+          pre.textContent = debugText;
+          pre.scrollTop = pre.scrollHeight;
+        }
+
+        // Expression hero
+        const meta = CLASS_META[label] || { zh: label, en: label, color: "var(--text-primary)" };
+        const elZh = document.getElementById("exprZh");
+        elZh.textContent = stillImage && !stillImage.ready ? "识别中…" : meta.zh;
+        elZh.style.color = meta.color;
+        document.getElementById("exprEn").textContent = stillImage && !stillImage.ready ? "" : meta.en;
+        document.getElementById("exprConf").textContent = label === "Unknown" || label === "No Face" ? "—" : `${(confidence * 100).toFixed(1)}%`;
+        if (!stillImage) document.getElementById("exprHold").textContent = `已持续 ${d.hold_duration_sec.toFixed(1)} 秒`;
+
+        for (const c of classNames) {
+          const p = scores?.[c] || 0;
+          const pct = Math.round(p * 100);
+          document.getElementById(`bar_${c}`).style.width = `${pct}%`;
+          document.getElementById(`pct_${c}`).textContent = `${pct}%`;
+        }
+
+        // Pose
+        if (d.detected) {
+          updatePoseBar("poseYawBar", "poseYawVal", d.pose.yaw, 60);
+          updatePoseBar("posePitchBar", "posePitchVal", d.pose.pitch, 45);
+          updatePoseBar("poseRollBar", "poseRollVal", d.pose.roll, 45);
+          const ay = Math.abs(d.pose.yaw);
+          const pb = document.getElementById("poseBadge");
+          if (ay < 15) {
+            pb.textContent = "正面稳定 (<15°)";
+            pb.style.background = "var(--green-soft)"; pb.style.color = "var(--emerald)";
+          } else if (ay < 35) {
+            pb.textContent = "中度侧转 (15°–35°)";
+            pb.style.background = "var(--amber-soft)"; pb.style.color = "var(--amber)";
+          } else {
+            pb.textContent = "大角度姿态 (>35°)";
+            pb.style.background = "var(--red-soft)"; pb.style.color = "var(--rose)";
+          }
+          document.getElementById("visRatioText").textContent = `${Math.round(d.visible_ratio * 100)}%`;
+        } else {
+          const pb = document.getElementById("poseBadge");
+          pb.textContent = "未检测到人脸";
+          pb.style.background = "var(--bg-pill)"; pb.style.color = "var(--text-secondary)";
+          document.getElementById("visRatioText").textContent = "0%";
+          updatePoseBar("poseYawBar", "poseYawVal", 0, 60);
+          updatePoseBar("posePitchBar", "posePitchVal", 0, 45);
+          updatePoseBar("poseRollBar", "poseRollVal", 0, 45);
+        }
+
+        const btn = document.getElementById("btnLog");
+        btn.hidden = Boolean(stillImage && !d.logging);
+        btn.classList.toggle("active", Boolean(d.logging));
+        btn.textContent = d.logging ? `停止并导出 (${d.log_frames}条)` : "开始录制日志";
+        if (stillImage) return;
+
+        // Long-term trend
+        const tr = d.trend;
+        const tp = document.getElementById("trendPill");
+        const st = (!d.v8_active && TREND_STYLE[tr.trend_code]) || TREND_STYLE.observing;
+        if (d.v8_active) {
+          const peak = Math.max(...classNames.map(c => tr.ratios[c] || 0));
+          const leaders = classNames.filter(c => tr.ratios[c] === peak);
+          tp.textContent = !peak ? "采样观察中…" : leaders.length !== 1 ? "多类占比相同"
+            : `占比最高 · ${labelZh(leaders[0])} ${Math.round(peak * 100)}%`;
+        } else {
+          tp.textContent = tr.trend_label_zh || "采样观察中...";
+        }
+        tp.style.background = st.bg;
+        tp.style.borderColor = st.border;
+        tp.style.color = st.color;
+
+        document.getElementById("obsSpan").textContent = `已观测 ${tr.observed_sec.toFixed(1)}s / ${Math.round(tr.window_sec)}s`;
+        for (const c of classNames) {
+          const ratio = document.getElementById(ratioId(c));
+          ratio.textContent = `${Math.round((tr.ratios[c] || 0) * 100)}%`;
+        }
+        document.getElementById("rSwitch").textContent = `${Math.round(tr.transitions_per_min)}次/分`;
+
+        const val = tr.apparent_valence || 0;
+        document.getElementById("valenceText").textContent = `${val >= 0 ? "+" : ""}${val.toFixed(2)}`;
+        const vf = document.getElementById("valenceFill");
+        const vpct = Math.min(50, Math.abs(val) * 50);
+        vf.style.left = val >= 0 ? "50%" : `${50 - vpct}%`;
+        vf.style.width = `${vpct}%`;
+        vf.style.background = val >= 0 ? "var(--emerald)" : "var(--blue)";
+
+        drawWaveform(d.wave_classes || classNames, d.wave_series);
+
+      } catch (e) {
+        if (activePoll !== request || markPanel.open !== sync) return;
+        connected = false;
+        resetSeek();
+        syncPlayback();
+        if (stillImage) document.getElementById("imageStatus").textContent = "等待重新连接";
+        if (sync || stillImage) clearPreview("等待重新同步…");
+        else document.getElementById("markTarget").textContent = "等待重新连接";
+        document.getElementById("chkDynamicWeight").disabled = true;
+        document.getElementById("chkNeutralGuard").disabled = true;
+        document.getElementById("btnCalNeutral").disabled = true;
+        document.getElementById("btnCalExpression").disabled = true;
+        fusionButtons.forEach(b => b.disabled = true);
+        console.warn("表情状态刷新失败", e);
+      } finally {
+        clearTimeout(timeout);
+        if (activePoll === request) activePoll = null;
+      }
+    }
+
+    setInterval(() => {
+      if (!stillImage && markFrame && performance.now() - markFrame.displayedAt > previewTimeout) {
+        clearPreview("等待重新同步…");
+      }
+      if (!activePoll) pollState();
+    }, 120);
+    pollState();
+  </script>
+</body>
+</html>
